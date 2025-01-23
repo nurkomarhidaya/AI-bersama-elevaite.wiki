@@ -178,3 +178,17 @@ Untuk melihat kebijakan ini beraksi, Anda dapat membaca tentang [kerangka kerja 
 Kecerdasan Buatan memungkinkan penciptaan solusi yang kuat untuk berbagai jenis masalah. Sistem AI dapat menunjukkan karakteristik manusia untuk menganalisis dunia di sekitar mereka, membuat prediksi atau kesimpulan, dan menindaklanjutinya dengan cara yang hanya bisa kita bayangkan beberapa waktu lalu.
 
 Dengan kekuatan ini, datanglah tanggung jawab. Sebagai pengembang solusi AI, kita harus menerapkan prinsip-prinsip yang memastikan bahwa setiap orang mendapat manfaat dari AI tanpa merugikan individu atau bagian masyarakat mana pun.
+
+***
+Visi komputer adalah salah satu cabang dari kecerdasan buatan (AI) yang memungkinkan sistem perangkat lunak untuk melihat dunia secara visual melalui kamera, gambar, dan video. Di Microsoft Azure, ada beberapa layanan AI yang dapat membantu Anda memecahkan masalah visi komputer menggunakan campuran model pembelajaran mesin kustom dan solusi platform-as-a-service (PaaS).
+
+Berikut adalah beberapa layanan utama yang ditawarkan oleh Azure dalam bidang visi komputer:
+1. **Azure AI Vision**: Layanan ini memungkinkan teknisi perangkat lunak untuk membuat solusi cerdas yang mengekstrak informasi dari gambar. Ini adalah tugas umum dalam banyak skenario AI.
+2. **Azure AI Face**: Layanan ini memudahkan integrasi kemampuan deteksi dan analisis wajah ke dalam aplikasi Anda. Deteksi wajah adalah kemampuan penting untuk solusi AI.
+3. **Pengenalan Karakter Optik (OCR)**: OCR memungkinkan sistem AI membaca teks dalam gambar, sehingga aplikasi dapat mengekstrak informasi dari foto, dokumen yang dipindai, dan sumber teks digital lainnya.
+
+Jika Anda tertarik untuk mempelajari lebih lanjut, Anda bisa mengunjungi [Microsoft Learn](https://learn.microsoft.com/id-id/training/paths/explore-computer-vision-microsoft-azure/) untuk jalur pembelajaran yang lebih mendalam.
+
+: [Dasar-Dasar AI Microsoft Azure: Visi Komputer](https://learn.microsoft.com/id-id/training/paths/explore-computer-vision-microsoft-azure/)
+
+
