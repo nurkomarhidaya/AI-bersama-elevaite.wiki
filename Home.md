@@ -160,3 +160,13 @@ Sistem AI harus memberdayakan semua orang dan melibatkan orang. AI harus membawa
 
 ## Transparansi
 Sistem AI harus dapat dimengerti. Pengguna harus sepenuhnya menyadari tujuan sistem, cara kerjanya, dan batasan apa yang mungkin diharapkan.
+
+## Akuntabilitas
+Orang-orang harus bertanggung jawab atas sistem AI. Perancang dan pengembang solusi berbasis AI harus bekerja dalam kerangka tata kelola dan prinsip organisasi yang memastikan solusi memenuhi standar etika dan hukum yang didefinisikan dengan jelas.
+
+Prinsip-prinsip AI yang bertanggung jawab dapat membantu Anda memahami beberapa tantangan yang dihadapi pengembang saat mereka mencoba menciptakan solusi AI yang etis.
+
+### Sumber daya lebih lanjut
+Untuk sumber daya lainnya untuk membantu Anda mempraktikkan prinsip AI yang bertanggung jawab, lihat https://www.microsoft.com/ai/responsible-ai-resources.
+
+Untuk melihat kebijakan ini beraksi, Anda dapat membaca tentang [kerangka kerja Microsoft untuk membangun sistem AI secara bertanggung jawab](https://blogs.microsoft.com/on-the-issues/2022/06/21/microsofts-framework-for-building-ai-systems-responsibly/).
