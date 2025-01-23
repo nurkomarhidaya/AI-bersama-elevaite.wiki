@@ -974,6 +974,9 @@ Cuplikan layar menunjukkan halaman Metrik untuk model terlatih di studio Azure M
 
 ## Latihan - Jelajahi pembelajaran mesin otomatis di Azure Machine Learning
 
+![image](https://github.com/user-attachments/assets/8c3452f9-5d4a-40e0-b714-a2f9610f83cb)
+
+
 
 
 
