@@ -472,4 +472,311 @@ y = f(x)
 
 4. Sekarang setelah fase pelatihan selesai, model yang dilatih dapat digunakan untuk inferensi. Model ini pada dasarnya adalah program perangkat lunak yang merangkum fungsi yang dihasilkan oleh proses pelatihan. Anda dapat memasukkan sekumpulan nilai fitur, dan menerima sebagai output prediksi label yang sesuai. Karena output dari model adalah prediksi yang dihitung oleh fungsi, dan bukan nilai yang diamati, Anda akan sering melihat output dari fungsi yang ditampilkan sebagai ŷ (yang agak menyenangkan diucapkan sebagai "y-hat").
 
+## Jenis pembelajaran mesin
+Ada beberapa jenis pembelajaran mesin, dan Anda harus menerapkan jenis yang sesuai tergantung pada apa yang Anda coba prediksi. Rincian jenis pembelajaran mesin yang umum ditunjukkan dalam diagram berikut.
+
+![image](https://github.com/user-attachments/assets/164b6537-080b-4017-a233-88d6c08d0bca)
+
+## Pembelajaran mesin yang diawasi
+
+Pembelajaran mesin yang diawasi adalah istilah umum untuk algoritme pembelajaran mesin di mana data pelatihan mencakup nilai fitur dan nilai label yang diketahui. Pembelajaran mesin yang diawasi digunakan untuk melatih model dengan menentukan hubungan antara fitur dan label dalam pengamatan sebelumnya, sehingga label yang tidak diketahui dapat diprediksi untuk fitur dalam kasus di masa mendatang.
+
+### Regresi
+Regresi adalah bentuk pembelajaran mesin yang diawasi di mana label yang diprediksi oleh model adalah nilai numerik. Misalnya:
+
+* Jumlah es krim yang terjual pada hari tertentu, berdasarkan suhu, curah hujan, dan kecepatan angin.
+* Harga jual properti berdasarkan ukurannya dalam kaki persegi, jumlah kamar tidur yang dikandungnya, dan metrik sosial-ekonomi untuk lokasinya.
+* Efisiensi bahan bakar (dalam mil per galon) mobil berdasarkan ukuran mesin, berat, lebar, tinggi, dan panjangnya.
+
+### Klasifikasi
+Klasifikasi adalah bentuk pembelajaran mesin yang diawasi di mana label mewakili kategorisasi, atau kelas. Ada dua skenario klasifikasi umum.
+
+### Klasifikasi biner
+Dalam klasifikasi biner, label menentukan apakah item yang diamati adalah (atau bukan) instans dari kelas tertentu. Atau dengan kata lain, model klasifikasi biner memprediksi salah satu dari dua hasil yang saling eksklusif. Misalnya:
+
+* Apakah pasien berisiko terkena diabetes berdasarkan metrik klinis seperti berat badan, usia, kadar glukosa darah, dan sebagainya.
+* Apakah nasabah bank akan gagal membayar pinjaman berdasarkan pendapatan, riwayat kredit, usia, dan faktor lainnya.
+* Apakah pelanggan milis akan merespons secara positif penawaran pemasaran berdasarkan atribut demografis dan pembelian sebelumnya.
+
+Dalam semua contoh ini, model memprediksi prediksi biner benar/salah atau positif/negatif untuk satu kelas yang mungkin.
+
+### Klasifikasi multikelas
+Klasifikasi multikelas memperluas klasifikasi biner untuk memprediksi label yang mewakili salah satu dari beberapa kelas yang mungkin. Misalnya
+
+* Spesies penguin (Adelie, Gentoo, atau Chinstrap) berdasarkan pengukuran fisiknya.
+* Genre film (komedi, horor, romansa, petualangan, atau fiksi ilmiah) berdasarkan pemeran, sutradara, dan anggarannya.
+
+Dalam sebagian besar skenario yang melibatkan sekumpulan beberapa kelas yang diketahui, klasifikasi multikelas digunakan untuk memprediksi label yang saling eksklusif. Misalnya, penguin tidak bisa menjadi Gentoo dan Adelie. Namun, ada juga beberapa algoritme yang dapat Anda gunakan untuk melatih model klasifikasi multilabel, di mana mungkin ada lebih dari satu label yang valid untuk satu pengamatan. Misalnya, sebuah film berpotensi dikategorikan sebagai fiksi ilmiah dan komedi.
+
+## Pembelajaran mesin tanpa pengawasan
+Pembelajaran mesin tanpa pengawasan melibatkan model pelatihan menggunakan data yang hanya terdiri dari nilai fitur tanpa label yang diketahui. Algoritme pembelajaran mesin tanpa pengawasan menentukan hubungan antara fitur pengamatan dalam data pelatihan.
+
+### Clustering
+Bentuk pembelajaran mesin tanpa pengawasan yang paling umum adalah pengelompokan. Algoritma pengelompokan mengidentifikasi kesamaan antara pengamatan berdasarkan fitur-fiturnya, dan mengelompokkannya ke dalam kelompok diskrit. Misalnya:
+
+* Kelompokkan bunga serupa berdasarkan ukuran, jumlah daun, dan jumlah kelopaknya.
+* Identifikasi kelompok pelanggan serupa berdasarkan atribut demografis dan perilaku pembelian.
+
+Dalam beberapa hal, pengelompokan mirip dengan klasifikasi multikelas; dalam hal itu mengkategorikan pengamatan ke dalam kelompok diskrit. Perbedaannya adalah ketika menggunakan klasifikasi, Anda sudah mengetahui kelas tempat pengamatan dalam data pelatihan berada; Jadi algoritma bekerja dengan menentukan hubungan antara fitur dan label klasifikasi yang diketahui. Dalam pengelompokan, tidak ada label kluster yang diketahui sebelumnya dan algoritme mengelompokkan pengamatan data berdasarkan murni pada kesamaan fitur.
+
+Dalam beberapa kasus, pengelompokan digunakan untuk menentukan kumpulan kelas yang ada sebelum melatih model klasifikasi. Misalnya, Anda dapat menggunakan pengelompokan untuk mengelompokkan pelanggan Anda ke dalam kelompok, lalu menganalisis grup tersebut untuk mengidentifikasi dan mengkategorikan kelas pelanggan yang berbeda (nilai tinggi - volume rendah, pembeli kecil yang sering, dan sebagainya). Anda kemudian dapat menggunakan kategorisasi untuk memberi label pengamatan dalam hasil pengelompokan Anda dan menggunakan data berlabel untuk melatih model klasifikasi yang memprediksi kategori pelanggan mana yang mungkin dimiliki pelanggan baru.
+
+### Regresi
+Model regresi dilatih untuk memprediksi nilai label numerik berdasarkan data pelatihan yang mencakup fitur dan label yang diketahui. Proses untuk melatih model regresi (atau memang, model pembelajaran mesin yang diawasi) melibatkan beberapa iterasi di mana Anda menggunakan algoritme yang sesuai (biasanya dengan beberapa pengaturan parameter) untuk melatih model, mengevaluasi performa prediktif model, dan menyempurnakan model dengan mengulangi proses pelatihan dengan algoritme dan parameter yang berbeda hingga Anda mencapai tingkat akurasi prediktif yang dapat diterima.
+
+![image](https://github.com/user-attachments/assets/86164d3c-e1ae-4368-baa9-1051c33d8226)
+
+Diagram menunjukkan empat elemen kunci dari proses pelatihan untuk model pembelajaran mesin yang diawasi:
+1. Pisahkan data pelatihan (secara acak) untuk membuat himpunan data yang dapat digunakan untuk melatih model sambil menahan subset data yang akan Anda gunakan untuk memvalidasi model terlatih.
+2. Gunakan algoritme untuk menyesuaikan data pelatihan ke model. Dalam kasus model regresi, gunakan algoritma regresi seperti regresi linier.
+3. Gunakan data validasi yang Anda tahan untuk menguji model dengan memprediksi label untuk fitur.
+4. Bandingkan label aktual yang diketahui dalam himpunan data validasi dengan label yang diprediksi model. Kemudian gabungkan perbedaan antara nilai label yang diprediksi dan aktual untuk menghitung metrik yang menunjukkan seberapa akurat prediksi model untuk data validasi.
+
+Setelah setiap melatih, memvalidasi, dan mengevaluasi iterasi, Anda dapat mengulangi proses dengan algoritme dan parameter yang berbeda hingga metrik evaluasi yang dapat diterima tercapai.
+
+### Contoh - regresi
+Mari jelajahi regresi dengan contoh yang disederhanakan di mana kita akan melatih model untuk memprediksi label numerik (y) berdasarkan nilai fitur tunggal (x). Sebagian besar skenario nyata melibatkan beberapa nilai fitur, yang menambah beberapa kompleksitas; tetapi prinsipnya sama.
+
+Untuk contoh kita, mari kita tetap menggunakan skenario penjualan es krim yang kita bahas sebelumnya. Untuk fitur kita, kita akan mempertimbangkan suhu (mari kita asumsikan nilainya adalah suhu maksimum pada hari tertentu), dan label yang ingin kita latih model untuk diprediksi adalah jumlah es krim yang terjual hari itu. Kita akan mulai dengan beberapa data historis yang mencakup catatan suhu harian (x) dan penjualan es krim (y):
+
+![image](https://github.com/user-attachments/assets/ac76a547-edcf-44e5-a547-d549647a9e3c)
+
+### Melatih model regresi
+Kita akan mulai dengan membagi data dan menggunakan subsetnya untuk melatih model. Berikut himpunan data pelatihan:
+
+![image](https://github.com/user-attachments/assets/4469d610-0451-4c49-ba67-4516aa60352a)
+
+Untuk mendapatkan wawasan tentang bagaimana nilai x dan y ini mungkin berhubungan satu sama lain, kita dapat memplotnya sebagai koordinat di sepanjang dua sumbu, seperti ini:
+
+![image](https://github.com/user-attachments/assets/9c63d015-2375-4644-8122-c5e76d80ddf9)
+
+Sekarang kita siap untuk menerapkan algoritma ke data pelatihan kita dan menyesuaikannya dengan fungsi yang menerapkan operasi ke x untuk menghitung y. Salah satu algoritma tersebut adalah regresi linier, yang bekerja dengan menurunkan fungsi yang menghasilkan garis lurus melalui persimpangan nilai x dan y sambil meminimalkan jarak rata-rata antara garis dan titik yang diplot, seperti ini:
+
+![image](https://github.com/user-attachments/assets/77c6e15e-1da1-4a6d-b954-c539baeefd51)
+
+Garis adalah representasi visual dari fungsi di mana kemiringan garis menggambarkan cara menghitung nilai y untuk nilai x yang diberikan. Garis memotong sumbu x pada 50, jadi ketika x adalah 50, y adalah 0. Seperti yang Anda lihat dari penanda sumbu dalam plot, garis miring sehingga setiap peningkatan 5 di sepanjang sumbu x menghasilkan peningkatan 5 ke atas sumbu y; jadi ketika x adalah 55, y adalah 5; ketika x adalah 60, y adalah 10, dan seterusnya. Untuk menghitung nilai y untuk nilai x yang diberikan, fungsi hanya mengurangi 50; Dengan kata lain, fungsinya dapat dinyatakan seperti ini:
+
+f(x) = x-50
+
+Anda dapat menggunakan fungsi ini untuk memprediksi jumlah es krim yang terjual pada hari dengan suhu tertentu. Misalnya, misalkan ramalan cuaca memberi tahu kita bahwa besok akan menjadi 77 derajat. Kita dapat menerapkan model kita untuk menghitung 77-50 dan memprediksi bahwa kita akan menjual 27 es krim besok.
+
+Tapi seberapa akurat model kita?
+
+### Mengevaluasi model regresi
+
+Untuk memvalidasi model dan mengevaluasi seberapa baik prediksikannya, kami menahan beberapa data yang kami ketahui nilai label (y). Berikut adalah data yang kami tahan:
+
+![image](https://github.com/user-attachments/assets/424365fa-55dc-400c-958f-7ff574bccb5e)
+
+Kita dapat menggunakan model untuk memprediksi label untuk setiap pengamatan dalam himpunan data ini berdasarkan nilai fitur (x); lalu bandingkan label yang diprediksi (ŷ) dengan nilai label aktual yang diketahui (y).
+
+Menggunakan model yang kami latih sebelumnya, yang merangkum fungsi f(x) = x-50, menghasilkan prediksi berikut:
+
+![image](https://github.com/user-attachments/assets/afd944ac-216e-4cfa-8108-4e6c552a6fa5)
+
+Kita dapat memplot label yang diprediksi dan aktual terhadap nilai fitur seperti ini:
+
+![image](https://github.com/user-attachments/assets/58a8a7b4-ede7-49cd-80ad-aedd5e55449a)
+
+Label yang diprediksi dihitung oleh model sehingga berada di baris fungsi, tetapi ada beberapa varians antara nilai ŷ yang dihitung oleh fungsi dan nilai y aktual dari himpunan data validasi; yang ditunjukkan pada plot sebagai garis antara nilai ŷ dan y yang menunjukkan seberapa jauh prediksi dari nilai sebenarnya.
+
+
+### Metrik evaluasi regresi
+
+Berdasarkan perbedaan antara nilai prediksi dan aktual, Anda dapat menghitung beberapa metrik umum yang digunakan untuk mengevaluasi model regresi.
+
+### Kesalahan Absolut Rata-rata (MAE)
+Varians dalam contoh ini menunjukkan dengan berapa banyak es krim yang setiap prediksi salah. Tidak masalah apakah prediksi melebihi atau di bawah nilai aktual (jadi misalnya, -3 dan +3 keduanya menunjukkan varians 3). Metrik ini dikenal sebagai kesalahan absolut untuk setiap prediksi, dan dapat diringkas untuk seluruh set validasi sebagai kesalahan absolut rata-rata (MAE).
+
+Dalam contoh es krim, rata-rata (rata-rata) dari kesalahan absolut (2, 3, 3, 1, 2, dan 3) adalah 2,33.
+
+### Kesalahan Kuadrat Rata-rata (MSE)
+Metrik kesalahan absolut rata-rata memperhitungkan semua perbedaan antara label yang diprediksi dan aktual secara merata. Namun, mungkin lebih diinginkan untuk memiliki model yang secara konsisten salah dengan jumlah kecil daripada model yang membuat lebih sedikit, tetapi lebih besar kesalahan. Salah satu cara untuk menghasilkan metrik yang "memperkuat" kesalahan yang lebih besar dengan mengkuadratkan kesalahan individu dan menghitung rata-rata nilai kuadrat. Metrik ini dikenal sebagai kesalahan kuadrat rata-rata (MSE).
+
+Dalam contoh es krim kita, rata-rata nilai absolut kuadrat (yaitu 4, 9, 9, 1, 4, dan 9) adalah 6.
+
+### Kesalahan Kuadrat Rata-rata Akar (RMSE)
+
+Kesalahan kuadrat rata-rata membantu memperhitungkan besarnya kesalahan, tetapi karena kuadrat nilai kesalahan, metrik yang dihasilkan tidak lagi mewakili kuantitas yang diukur oleh label. Dengan kata lain, kita dapat mengatakan bahwa MSE model kita adalah 6, tetapi itu tidak mengukur akurasinya dalam hal jumlah es krim yang salah diprediksi; 6 hanyalah skor numerik yang menunjukkan tingkat kesalahan dalam prediksi validasi.
+
+Jika kita ingin mengukur kesalahan dalam hal jumlah es krim, kita perlu menghitung akar kuadrat MSE; yang menghasilkan metrik yang disebut, tidak mengherankan, Root Mean Squared Error. Dalam hal ini √6, yaitu 2,45 (es krim).
+
+### Koefisien determinasi (R2)
+Semua metrik sejauh ini membandingkan perbedaan antara nilai yang diprediksi dan aktual untuk mengevaluasi model. Namun, pada kenyataannya, ada beberapa varians acak alami dalam penjualan harian es krim yang diperhitungkan oleh model. Dalam model regresi linier, algoritma pelatihan cocok dengan garis lurus yang meminimalkan varians rata-rata antara fungsi dan nilai label yang diketahui. Koefisien determinasi (lebih sering disebut sebagai R2 atau R-Squared) adalah metrik yang mengukur proporsi varians dalam hasil validasi yang dapat dijelaskan oleh model, sebagai lawan dari beberapa aspek anomali dari data validasi (misalnya, satu hari dengan jumlah penjualan es krim yang sangat tidak biasa karena festival lokal).
+
+Perhitungan untuk R2 lebih kompleks daripada metrik sebelumnya. Ini membandingkan jumlah perbedaan kuadrat antara label yang diprediksi dan aktual dengan jumlah perbedaan kuadrat antara nilai label aktual dan rata-rata nilai label aktual, seperti ini:
+
+![image](https://github.com/user-attachments/assets/af0e9606-607a-4dc3-bbcd-47aaa2fdbc55)
+
+Jangan terlalu khawatir jika itu terlihat rumit; Sebagian besar alat pembelajaran mesin dapat menghitung metrik untuk Anda. Poin pentingnya adalah bahwa hasilnya adalah nilai antara 0 dan 1 yang menggambarkan proporsi varians yang dijelaskan oleh model. Secara sederhana, semakin dekat dengan 1 nilai ini, semakin baik model yang sesuai dengan data validasi. Dalam kasus model regresi es krim, R2 dihitung dari data validasi adalah 0,95.
+
+### Pelatihan berulang
+Metrik yang dijelaskan di atas biasanya digunakan untuk mengevaluasi model regresi. Dalam sebagian besar skenario dunia nyata, ilmuwan data akan menggunakan proses berulang untuk berulang kali melatih dan mengevaluasi model, bervariasi:
+
+* Pemilihan dan persiapan fitur (memilih fitur mana yang akan disertakan dalam model, dan perhitungan yang diterapkan padanya untuk membantu memastikan kecocokan yang lebih baik).
+* Pemilihan algoritma (Kami mengeksplorasi regresi linier pada contoh sebelumnya, tetapi ada banyak algoritma regresi lainnya)
+* Parameter algoritma (pengaturan numerik untuk mengontrol perilaku algoritma, lebih akurat disebut hiperparameter untuk membedakannya dari parameter x dan y).
+
+Setelah beberapa iterasi, model yang menghasilkan metrik evaluasi terbaik yang dapat diterima untuk skenario tertentu dipilih.
+
+## Klasifikasi biner
+
+Klasifikasi, seperti regresi, adalah teknik pembelajaran mesin yang diawasi; dan oleh karena itu mengikuti proses pelatihan yang sama, memvalidasi, dan mengevaluasi model. Alih-alih menghitung nilai numerik seperti model regresi, algoritme yang digunakan untuk melatih model klasifikasi menghitung nilai probabilitas untuk penetapan kelas dan metrik evaluasi yang digunakan untuk menilai kinerja model membandingkan kelas yang diprediksi dengan kelas yang sebenarnya.
+
+Algoritme klasifikasi biner digunakan untuk melatih model yang memprediksi salah satu dari dua kemungkinan label untuk satu kelas. Pada dasarnya, memprediksi benar atau salah. Dalam sebagian besar skenario nyata, pengamatan data yang digunakan untuk melatih dan memvalidasi model terdiri dari beberapa nilai fitur (x) dan nilai y yang merupakan 1 atau 0.
+
+## Contoh - klasifikasi biner
+Untuk memahami cara kerja klasifikasi biner, mari kita lihat contoh sederhana yang menggunakan fitur tunggal (x) untuk memprediksi apakah label y adalah 1 atau 0. Dalam contoh ini, kita akan menggunakan kadar glukosa darah pasien untuk memprediksi apakah pasien menderita diabetes atau tidak. Berikut adalah data yang akan kita gunakan untuk melatih model:
+
+![image](https://github.com/user-attachments/assets/44334682-fb4a-43cf-8720-95d7b54d0b49)
+
+## Melatih model klasifikasi biner
+Untuk melatih model, kita akan menggunakan algoritma untuk menyesuaikan data pelatihan ke fungsi yang menghitung probabilitas label kelas menjadi benar (dengan kata lain, bahwa pasien menderita diabetes). Probabilitas diukur sebagai nilai antara 0,0 dan 1,0, sehingga probabilitas total untuk semua kelas yang mungkin adalah 1,0. Jadi misalnya, jika probabilitas pasien menderita diabetes adalah 0,7, maka ada probabilitas yang sesuai 0,3 bahwa pasien tersebut tidak menderita diabetes.
+
+Ada banyak algoritma yang dapat digunakan untuk klasifikasi biner, seperti regresi logistik, yang memperoleh fungsi sigmoid (berbentuk S) dengan nilai antara 0,0 dan 1,0, seperti ini:
+
+![image](https://github.com/user-attachments/assets/5d8dcbc0-b2a3-4408-9c56-c081f3b8b056)
+
+![image](https://github.com/user-attachments/assets/0b74e06e-0d6c-42a7-91f5-d2c7f4423b49)
+
+Fungsi yang dihasilkan oleh algoritma menggambarkan probabilitas y menjadi benar (y=1) untuk nilai x yang diberikan. Secara matematis, Anda dapat mengekspresikan fungsi seperti ini:
+
+![image](https://github.com/user-attachments/assets/85d8caa5-1341-47c4-902e-c3a521c8d465)
+
+Untuk tiga dari enam pengamatan dalam data pelatihan, kita tahu bahwa y pasti benar, jadi probabilitas untuk pengamatan bahwa y=1 adalah 1,0 dan untuk tiga lainnya, kita tahu bahwa y pasti salah, jadi probabilitas bahwa y=1 adalah 0,0. Kurva berbentuk S menggambarkan distribusi probabilitas sehingga memplot nilai x pada garis mengidentifikasi probabilitas yang sesuai bahwa y adalah 1.
+
+Diagram juga menyertakan garis horizontal untuk menunjukkan ambang batas di mana model berdasarkan fungsi ini akan memprediksi benar (1) atau salah (0). Ambang batas terletak di titik tengah untuk y (P(y) = 0,5). Untuk nilai apa pun pada titik ini atau di atasnya, model akan memprediksi benar (1); sedangkan untuk nilai apa pun di bawah titik ini akan memprediksi salah (0). Misalnya, untuk pasien dengan kadar glukosa darah 90, fungsi tersebut akan menghasilkan nilai probabilitas 0,9. Karena 0,9 lebih tinggi dari ambang batas 0,5, model akan memprediksi benar (1) - dengan kata lain, pasien diprediksi menderita diabetes.
+
+## Mengevaluasi model klasifikasi biner
+Seperti halnya regresi, saat melatih model klasifikasi biner, Anda menahan subset data acak yang dapat digunakan untuk memvalidasi model terlatih. Mari kita asumsikan kita menahan data berikut untuk memvalidasi pengklasifikasi diabetes kita:
+
+![image](https://github.com/user-attachments/assets/81db8ff0-45e7-4333-9a1a-d28abf02e436)
+
+Menerapkan fungsi logistik yang kita turunkan sebelumnya ke nilai x menghasilkan plot berikut.
+
+![image](https://github.com/user-attachments/assets/59e98519-74d8-42fd-a168-65ebc5aec12b)
+
+Berdasarkan apakah probabilitas yang dihitung oleh fungsi berada di atas atau di bawah ambang batas, model menghasilkan label prediksi 1 atau 0 untuk setiap pengamatan. Kita kemudian dapat membandingkan label kelas yang diprediksi (ŷ) dengan label kelas aktual (y), seperti yang ditunjukkan di sini:
+
+![image](https://github.com/user-attachments/assets/ff8c75c4-7e9f-486e-9395-8c4099f8a80f)
+
+## Metrik evaluasi klasifikasi biner
+Langkah pertama dalam menghitung metrik evaluasi untuk model klasifikasi biner biasanya membuat matriks jumlah prediksi yang benar dan salah untuk setiap label kelas yang mungkin:
+
+![image](https://github.com/user-attachments/assets/399a26b1-7d3a-4cb5-9e42-ead14a85a046)
+
+Visualisasi ini disebut matriks kebingungan, dan menunjukkan total prediksi di mana:
+* ŷ=0 dan y=0: Negatif sejati (TN)
+* ŷ=1 dan y=0: Positif palsu (FP)
+* ŷ=0 dan y=1: Negatif palsu (FN)
+* ŷ=1 dan y=1: Positif sejati (TP)
+
+Susunan matriks kebingungan sedemikian rupa sehingga prediksi yang benar (benar) ditampilkan dalam garis diagonal dari kiri atas ke kanan bawah. Seringkali, intensitas warna digunakan untuk menunjukkan jumlah prediksi di setiap sel, jadi sekilas pada model yang memprediksi dengan baik akan mengungkapkan tren diagonal yang sangat teduh.
+
+## Ketepatan
+Metrik paling sederhana yang dapat Anda hitung dari matriks kebingungan adalah akurasi - proporsi prediksi yang dilakukan model dengan benar. Akurasi dihitung sebagai:
+
+(TN+TP) ÷ (TN+FN+FP+TP)
+
+Dalam kasus contoh diabetes kami, perhitungannya adalah:
+
+(2+3) ÷ (2+1+0+3)
+
+= 5 ÷ 6
+
+= 0.83
+
+
+Jadi untuk data validasi kami, model klasifikasi diabetes menghasilkan prediksi yang benar 83% dari waktu.
+
+Akurasi pada awalnya mungkin tampak seperti metrik yang baik untuk mengevaluasi model, tetapi pertimbangkan hal ini. Misalkan 11% dari populasi menderita diabetes. Anda dapat membuat model yang selalu memprediksi 0, dan itu akan mencapai akurasi 89%, meskipun tidak melakukan upaya nyata untuk membedakan antara pasien dengan mengevaluasi fitur mereka. Yang benar-benar kita butuhkan adalah pemahaman yang lebih dalam tentang bagaimana kinerja model dalam memprediksi 1 untuk kasus positif dan 0 untuk kasus negatif.
+
+## Ingat
+Recall adalah metrik yang mengukur proporsi kasus positif yang diidentifikasi model dengan benar. Dengan kata lain, dibandingkan dengan jumlah pasien yang menderita diabetes, berapa banyak yang diprediksi model menderita diabetes?
+
+Rumus untuk penarikan adalah:
+
+TP ÷ (TP+FN)
+
+Untuk contoh diabetes kami:
+
+3 ÷ (3+1)
+
+= 3 ÷ 4
+
+= 0.75
+
+Jadi model kami dengan benar mengidentifikasi 75% pasien yang menderita diabetes sebagai diabetes.
+
+## Presisi
+Presisi adalah metrik yang mirip dengan recall, tetapi mengukur proporsi kasus positif yang diprediksi di mana label sebenarnya positif. Dengan kata lain, berapa proporsi pasien yang diprediksi oleh model untuk menderita diabetes yang sebenarnya menderita diabetes?
+
+Rumus presisi adalah:
+
+TP ÷ (TP+FP)
+
+Untuk contoh diabetes kami:
+
+3 ÷ (3+0)
+
+= 3 ÷ 3
+
+= 1.0
+
+Jadi 100% pasien yang diprediksi oleh model kami menderita diabetes sebenarnya menderita diabetes.
+
+
+## Skor F1
+Skor F1 adalah metrik keseluruhan yang menggabungkan penarikan dan presisi. Rumus untuk skor F1 adalah:
+
+(2 x Presisi x Panggil) ÷ (Presisi + Panggil)
+
+Untuk contoh diabetes kami:
+
+(2 x 1,0 x 0,75) ÷ (1,0 + 0,75)
+
+= 1,5 ÷ 1,75
+
+= 0,86
+
+
+## Area Di Bawah Kurva (AUC)
+Nama lain untuk penarikan adalah tingkat positif sejati (TPR), dan ada metrik setara yang disebut tingkat positif palsu (FPR) yang dihitung sebagai FP÷(FP+TN). Kita sudah tahu bahwa TPR untuk model kita saat menggunakan ambang batas 0,5 adalah 0,75, dan kita dapat menggunakan rumus FPR untuk menghitung nilai 0÷2 = 0.
+
+Tentu saja, jika kita mengubah ambang batas di mana model memprediksi benar (1), itu akan mempengaruhi jumlah prediksi positif dan negatif; dan oleh karena itu mengubah metrik TPR dan FPR. Metrik ini sering digunakan untuk mengevaluasi model dengan memplot kurva karakteristik operator yang diterima (ROC) yang membandingkan TPR dan FPR untuk setiap nilai ambang batas yang mungkin antara 0,0 dan 1,0:
+
+![image](https://github.com/user-attachments/assets/98a9f580-505a-4782-9f5e-4a18a83e1048)
+
+Kurva ROC untuk model yang sempurna akan lurus ke atas sumbu TPR di sebelah kiri dan kemudian melintasi sumbu FPR di bagian atas. Karena luas plot untuk kurva berukuran 1x1, luas di bawah kurva sempurna ini adalah 1,0 (artinya model benar 100% dari waktu). Sebaliknya, garis diagonal dari kiri bawah ke kanan atas mewakili hasil yang akan dicapai dengan menebak label biner secara acak; menghasilkan area di bawah kurva 0,5. Dengan kata lain, mengingat dua kemungkinan label kelas, Anda dapat mengharapkan untuk menebak dengan benar 50% dari waktu.
+
+Dalam kasus model diabetes kami, kurva di atas dihasilkan, dan metrik luas di bawah kurva (AUC) adalah 0,875. Karena AUC lebih tinggi dari 0,5, kita dapat menyimpulkan model berkinerja lebih baik dalam memprediksi apakah pasien menderita diabetes atau tidak daripada menebak secara acak.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
