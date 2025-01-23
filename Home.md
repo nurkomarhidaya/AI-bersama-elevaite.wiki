@@ -70,3 +70,37 @@ Anda dapat menggunakan Microsoft Azure AI Vision untuk mengembangkan solusi visi
 * Analisis Gambar: kemampuan untuk menganalisis gambar dan video, dan mengekstrak deskripsi, tag, objek, dan teks.
 * Wajah: kemampuan yang memungkinkan Anda membangun solusi deteksi wajah dan pengenalan wajah.
 * Optical Character Recognition (OCR): kemampuan untuk mengekstrak teks cetak atau tulisan tangan dari gambar, memungkinkan akses ke versi digital dari teks yang dipindai.
+
+
+# Memahami pemrosesan bahasa alami
+
+Pemrosesan bahasa alami (NLP) adalah bidang AI yang berkaitan dengan pembuatan perangkat lunak yang memahami bahasa tertulis dan lisan.
+
+NLP memungkinkan Anda membuat perangkat lunak yang dapat:
+
+* Analisis dan tafsirkan teks dalam dokumen, pesan email, dan sumber lainnya.
+* Menafsirkan bahasa lisan, dan mensintesis respons ucapan.
+* Menerjemahkan frasa lisan atau tertulis secara otomatis antar bahasa.
+* Menafsirkan perintah dan tentukan tindakan yang sesuai.
+
+Misalnya, Starship Commander adalah game virtual reality (VR) dari Human Interact yang berlangsung di dunia fiksi ilmiah. Gim ini menggunakan pemrosesan bahasa alami untuk memungkinkan pemain mengontrol narasi dan berinteraksi dengan karakter dalam game dan sistem kapal luar angkasa.
+
+
+# Pemrosesan bahasa alami di Microsoft Azure
+Anda dapat menggunakan Azure AI Language Microsoft untuk membangun solusi pemrosesan bahasa alami. Beberapa fitur Azure AI Language termasuk memahami dan menganalisis teks, melatih model bahasa percakapan yang dapat memahami perintah lisan atau berbasis teks, dan membangun aplikasi cerdas.
+
+Microsoft Azure AI Speech adalah layanan lain yang dapat digunakan untuk membangun solusi pemrosesan bahasa alami. Fitur Azure AI Speech mencakup pengenalan dan sintesis ucapan, terjemahan real-time, transkripsi percakapan, dan banyak lagi.
+
+Azure AI Translator Microsoft menggunakan model Neural Machine Translation (NMT) untuk terjemahan, yang menganalisis konteks semantik teks dan menghasilkan terjemahan yang lebih akurat dan lengkap.
+
+Anda dapat menjelajahi fitur Azure AI Language di Azure Language Studio dan fitur Azure AI Speech di Azure Speech Studio. Fitur layanan tersedia untuk digunakan dan diuji di studio dan bahasa pemrograman lainnya.
+
+# Memahami kecerdasan dokumen dan penambangan pengetahuan
+
+Kecerdasan Dokumen adalah bidang AI yang berhubungan dengan pengelolaan, pemrosesan, dan penggunaan volume tinggi dari berbagai data yang ditemukan dalam formulir dan dokumen. Kecerdasan dokumen memungkinkan Anda membuat perangkat lunak yang dapat mengotomatiskan pemrosesan kontrak, dokumen kesehatan, formulir keuangan, dan lainnya
+
+# Kecerdasan dokumen di Microsoft Azure
+
+Anda dapat menggunakan Microsoft Azure AI Document Intelligence untuk membangun solusi yang mengelola dan mempercepat pengumpulan data dari dokumen yang dipindai. Fitur Azure AI Document Intelligence membantu mengotomatiskan pemrosesan dokumen dalam aplikasi dan alur kerja, meningkatkan strategi berbasis data, dan memperkaya kemampuan pencarian dokumen. Anda dapat menggunakan model bawaan untuk menambahkan pemrosesan dokumen cerdas untuk faktur, tanda terima, kartu asuransi kesehatan, formulir pajak, dan lainnya. Anda juga dapat menggunakan Azure AI Document Intelligence untuk membuat model kustom dengan himpunan data berlabel Anda sendiri. Fitur layanan tersedia untuk digunakan dan diuji di Document Intelligence Studio dan bahasa pemrograman lainnya.
+
+![image](https://github.com/user-attachments/assets/6e195b06-8bf7-4772-8ce8-2a885197d9db)
