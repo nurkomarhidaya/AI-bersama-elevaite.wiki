@@ -170,3 +170,5 @@ Prinsip-prinsip AI yang bertanggung jawab dapat membantu Anda memahami beberapa 
 Untuk sumber daya lainnya untuk membantu Anda mempraktikkan prinsip AI yang bertanggung jawab, lihat https://www.microsoft.com/ai/responsible-ai-resources.
 
 Untuk melihat kebijakan ini beraksi, Anda dapat membaca tentang [kerangka kerja Microsoft untuk membangun sistem AI secara bertanggung jawab](https://blogs.microsoft.com/on-the-issues/2022/06/21/microsofts-framework-for-building-ai-systems-responsibly/).
+
+![image](https://github.com/user-attachments/assets/02c0b7c0-d841-4f45-8854-68ff057362fa)
