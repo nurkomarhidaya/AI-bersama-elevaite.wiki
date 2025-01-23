@@ -824,6 +824,108 @@ The overall F1-score is calculated using the overall recall and precision metric
 ## Clustering
 Pengklusteran adalah bentuk pembelajaran mesin tanpa pengawasan di mana pengamatan dikelompokkan ke dalam kluster berdasarkan kesamaan dalam nilai data, atau fiturnya. Pembelajaran mesin semacam ini dianggap tanpa pengawasan karena tidak menggunakan nilai label yang diketahui sebelumnya untuk melatih model. Dalam model pengelompokan, label adalah kluster tempat pengamatan ditetapkan, hanya berdasarkan fitur-fiturnya.
 
+## Contoh - pengelompokan
+
+Misalnya, misalkan seorang ahli botani mengamati sampel bunga dan mencatat jumlah daun dan kelopak bunga pada setiap bunga:
+
+![image](https://github.com/user-attachments/assets/ef120572-5e76-40c3-ba1c-aa6e4f106c3f)
+
+Tidak ada label yang diketahui dalam himpunan data, hanya dua fitur. Tujuannya bukan untuk mengidentifikasi berbagai jenis (spesies) bunga; hanya untuk mengelompokkan bunga serupa berdasarkan jumlah daun dan kelopak.
+
+![image](https://github.com/user-attachments/assets/bb29084a-f574-4291-9fdd-f82052b108f6)
+
+## Melatih model pengelompokan
+
+Ada beberapa algoritma yang dapat Anda gunakan untuk pengelompokan. Salah satu algoritma yang paling umum digunakan adalah pengelompokan K-Means, yang terdiri dari langkah-langkah berikut:
+
+1. Nilai fitur (x) divektor untuk menentukan koordinat n-dimensi (di mana n adalah jumlah fitur). Dalam contoh bunga, kita memiliki dua fitur: jumlah daun (x1) dan jumlah kelopak (x2). Jadi, vektor fitur memiliki dua koordinat yang dapat kita gunakan untuk memplot titik data secara konseptual dalam ruang dua dimensi ([x1,x2])
+2. Anda memutuskan berapa banyak cluster yang ingin Anda gunakan untuk mengelompokkan bunga - sebut nilai ini k. Misalnya, untuk membuat tiga kluster, Anda akan menggunakan nilai k 3. Kemudian k titik diplot pada koordinat acak. Titik-titik ini menjadi titik pusat untuk setiap cluster, sehingga disebut centroid.
+3. Setiap titik data (dalam hal ini bunga) ditetapkan ke centroid terdekatnya.
+4. Setiap centroid dipindahkan ke pusat titik data yang ditetapkan padanya berdasarkan jarak rata-rata antara titik.
+5. Setelah centroid dipindahkan, titik data sekarang mungkin lebih dekat ke centroid yang berbeda, sehingga titik data ditetapkan ulang ke kluster berdasarkan centroid terdekat baru.
+6. Langkah-langkah gerakan centroid dan realokasi kluster diulang hingga kluster menjadi stabil atau jumlah iterasi maksimum yang telah ditentukan tercapai.
+
+Animasi berikut menunjukkan proses ini:
+
+![image](https://github.com/user-attachments/assets/fdf6a470-f6a7-4565-bc24-81726f71f634)
+
+## Mengevaluasi model pengelompokan
+Karena tidak ada label yang diketahui untuk membandingkan penetapan kluster yang diprediksi, evaluasi model pengklusteran didasarkan pada seberapa baik kluster yang dihasilkan dipisahkan satu sama lain.
+
+Ada beberapa metrik yang dapat Anda gunakan untuk mengevaluasi pemisahan klaster, termasuk:
+* Jarak rata-rata ke pusat kluster: Seberapa dekat, rata-rata, setiap titik dalam kluster dengan centroid kluster.
+* Jarak rata-rata ke pusat lain: Seberapa dekat, rata-rata, setiap titik dalam gugus dengan centroid semua gugus lainnya.
+* Jarak maksimum ke pusat kluster: Jarak terjauh antara titik dalam kluster dan centroidnya.
+* Siluet: Nilai antara -1 dan 1 yang merangkum rasio jarak antara titik dalam kelompok yang sama dan titik dalam kelompok yang berbeda (Semakin dekat ke 1, semakin baik pemisahan kelompok).
+
+## Pembelajaran mendalam
+
+Deep learning adalah bentuk canggih dari pembelajaran mesin yang mencoba meniru cara otak manusia belajar. Kunci pembelajaran mendalam adalah penciptaan jaringan saraf buatan yang mensimulasikan aktivitas elektrokimia dalam neuron biologis dengan menggunakan fungsi matematika, seperti yang ditunjukkan di sini.
+
+![image](https://github.com/user-attachments/assets/821ba14a-4adc-4f10-a057-c31b06a8e5e1)
+
+Jaringan saraf buatan terdiri dari beberapa lapisan neuron - pada dasarnya mendefinisikan fungsi bersarang yang dalam. Arsitektur ini adalah alasan mengapa teknik ini disebut sebagai pembelajaran mendalam dan model yang dihasilkan olehnya sering disebut sebagai jaringan saraf dalam (DNN). Anda dapat menggunakan jaringan saraf dalam untuk berbagai jenis masalah pembelajaran mesin, termasuk regresi dan klasifikasi, serta model yang lebih khusus untuk pemrosesan bahasa alami dan visi komputer.
+
+Sama seperti teknik pembelajaran mesin lainnya yang dibahas dalam modul ini, pembelajaran mendalam melibatkan penyesuaian data pelatihan ke fungsi yang dapat memprediksi label (y) berdasarkan nilai satu atau beberapa fitur (x). Fungsi (f(x)) adalah lapisan luar dari fungsi bersarang di mana setiap lapisan jaringan saraf merangkum fungsi yang beroperasi pada x dan nilai bobot (w) yang terkait dengannya. Algoritma yang digunakan untuk melatih model melibatkan pemberian nilai fitur (x) secara berulang dalam data pelatihan maju melalui lapisan untuk menghitung nilai keluaran untuk ŷ, memvalidasi model untuk mengevaluasi seberapa jauh nilai ŷ yang dihitung dari nilai y yang diketahui (yang mengukur tingkat kesalahan, atau kerugian, dalam model), dan kemudian memodifikasi bobot (w) untuk mengurangi kerugian. Model terlatih menyertakan nilai bobot akhir yang menghasilkan prediksi paling akurat.
+
+### Contoh - Menggunakan pembelajaran mendalam untuk klasifikasi
+Untuk lebih memahami cara kerja model jaringan saraf dalam, mari kita jelajahi contoh di mana jaringan saraf digunakan untuk menentukan model klasifikasi spesies penguin.
+
+![image](https://github.com/user-attachments/assets/368a2e56-e47c-4931-a5d2-7ea892e1e29c)
+
+Data fitur (x) terdiri dari beberapa pengukuran penguin. Secara khusus, pengukurannya adalah:
+* Panjang paruh penguin.
+* Kedalaman paruh penguin.
+* Panjang sirip penguin.
+* Berat penguin.
+
+Dalam hal ini, x adalah vektor dari empat nilai, atau secara matematis, x=[x1,x2,x3,x4].
+
+Label yang kami coba prediksi (y) adalah spesies penguin, dan ada tiga kemungkinan spesies itu:
+* Adelie
+* Gentoo
+* Tali dagu
+
+Ini adalah contoh masalah klasifikasi, di mana model pembelajaran mesin harus memprediksi kelas yang paling mungkin menjadi milik pengamatan. Model klasifikasi mencapai ini dengan memprediksi label yang terdiri dari probabilitas untuk setiap kelas. Dengan kata lain, y adalah vektor dari tiga nilai probabilitas; satu untuk masing-masing kelas yang mungkin: [P(y=0|x), P(y=1|x), P(y=2|x)].
+
+Proses untuk menyimpulkan kelas penguin yang diprediksi menggunakan jaringan ini adalah:
+1. Vektor fitur untuk pengamatan penguin dimasukkan ke dalam lapisan input jaringan saraf, yang terdiri dari neuron untuk setiap nilai x. Dalam contoh ini, vektor x berikut digunakan sebagai input: [37.3, 16.8, 19.2, 30.0]
+2. Fungsi untuk lapisan pertama neuron masing-masing menghitung jumlah tertimbang dengan menggabungkan nilai x dan bobot w, dan meneruskannya ke fungsi aktivasi yang menentukan apakah memenuhi ambang batas untuk diteruskan ke lapisan berikutnya.
+3. Setiap neuron dalam suatu lapisan terhubung ke semua neuron di lapisan berikutnya (arsitektur yang kadang-kadang disebut jaringan yang terhubung penuh) sehingga hasil dari setiap lapisan diumpankan ke depan melalui jaringan sampai mencapai lapisan keluaran.
+4. Lapisan keluaran menghasilkan vektor nilai; Dalam hal ini, menggunakan fungsi Softmax atau serupa untuk menghitung distribusi probabilitas untuk tiga kemungkinan kelas penguin. Dalam contoh ini, vektor keluaran adalah: [0.2, 0.7, 0.1]
+5. Unsur-unsur vektor mewakili probabilitas untuk kelas 0, 1, dan 2. Nilai kedua adalah yang tertinggi, sehingga model memprediksi bahwa spesies penguin adalah 1 (Gentoo).
+
+
+### Bagaimana jaringan saraf belajar?
+Bobot dalam jaringan saraf sangat penting untuk cara menghitung nilai prediksi untuk label. Selama proses pelatihan, model mempelajari bobot yang akan menghasilkan prediksi yang paling akurat. Mari kita jelajahi proses pelatihan sedikit lebih rinci untuk memahami bagaimana pembelajaran ini berlangsung.
+
+![image](https://github.com/user-attachments/assets/c8cbd95d-fd95-4186-8eeb-ca1a22a599aa)
+1. Himpunan data pelatihan dan validasi ditentukan, dan fitur pelatihan dimasukkan ke dalam lapisan input.
+2. Neuron di setiap lapisan jaringan menerapkan bobot mereka (yang awalnya ditetapkan secara acak) dan memberi makan data melalui jaringan.
+3. Lapisan keluaran menghasilkan vektor yang berisi nilai yang dihitung untuk ŷ. Misalnya, output untuk prediksi kelas penguin mungkin [0,3. 0.1. 0.6].
+4. Fungsi kerugian digunakan untuk membandingkan nilai ŷ yang diprediksi dengan nilai y yang diketahui dan menggabungkan perbedaan (yang dikenal sebagai kerugian). Misalnya, jika kelas yang diketahui untuk kasus yang mengembalikan output pada langkah sebelumnya adalah Chinstrap, maka nilai y harus [0.0, 0.0, 1.0]. Perbedaan absolut antara ini dan vektor ŷ adalah [0,3, 0,1, 0,4]. Pada kenyataannya, fungsi kerugian menghitung varians agregat untuk beberapa kasus dan meringkasnya sebagai nilai kerugian tunggal.
+5. Karena seluruh jaringan pada dasarnya adalah satu fungsi bersarang besar, fungsi optimasi dapat menggunakan kalkulus diferensial untuk mengevaluasi pengaruh setiap bobot dalam jaringan pada kerugian, dan menentukan bagaimana mereka dapat disesuaikan (naik atau turun) untuk mengurangi jumlah kerugian keseluruhan. Teknik pengoptimalan spesifik dapat bervariasi, tetapi biasanya melibatkan pendekatan penurunan gradien di mana setiap bobot ditingkatkan atau dikurangi untuk meminimalkan kerugian.
+6. Perubahan pada bobot disebarkan kembali ke lapisan dalam jaringan, menggantikan nilai yang digunakan sebelumnya.
+7. Proses ini diulang selama beberapa iterasi (dikenal sebagai zaman) sampai kerugian diminimalkan dan model memprediksi secara akurat.
+
+![image](https://github.com/user-attachments/assets/9e08b300-9a6a-4514-b676-61f29a23820a)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
