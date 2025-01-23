@@ -957,6 +957,9 @@ Di studio Azure Machine Learning, Anda dapat (antara lain):
 
 Cuplikan layar menunjukkan halaman Metrik untuk model terlatih di studio Azure Machine Learning, di mana Anda dapat melihat metrik evaluasi untuk model klasifikasi multikelas terlatih.
 
+## Latihan - Jelajahi pembelajaran mesin otomatis di Azure Machine Learning
+
+
 
 
 
