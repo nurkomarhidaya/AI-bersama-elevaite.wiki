@@ -180,6 +180,9 @@ Kecerdasan Buatan memungkinkan penciptaan solusi yang kuat untuk berbagai jenis 
 Dengan kekuatan ini, datanglah tanggung jawab. Sebagai pengembang solusi AI, kita harus menerapkan prinsip-prinsip yang memastikan bahwa setiap orang mendapat manfaat dari AI tanpa merugikan individu atau bagian masyarakat mana pun.
 
 ***
+
+# Dasar-dasar AI Microsoft Azure: Visi Komputer
+
 Visi komputer adalah salah satu cabang dari kecerdasan buatan (AI) yang memungkinkan sistem perangkat lunak untuk melihat dunia secara visual melalui kamera, gambar, dan video. Di Microsoft Azure, ada beberapa layanan AI yang dapat membantu Anda memecahkan masalah visi komputer menggunakan campuran model pembelajaran mesin kustom dan solusi platform-as-a-service (PaaS).
 
 Berikut adalah beberapa layanan utama yang ditawarkan oleh Azure dalam bidang visi komputer:
