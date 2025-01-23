@@ -751,6 +751,83 @@ Kurva ROC untuk model yang sempurna akan lurus ke atas sumbu TPR di sebelah kiri
 
 Dalam kasus model diabetes kami, kurva di atas dihasilkan, dan metrik luas di bawah kurva (AUC) adalah 0,875. Karena AUC lebih tinggi dari 0,5, kita dapat menyimpulkan model berkinerja lebih baik dalam memprediksi apakah pasien menderita diabetes atau tidak daripada menebak secara acak.
 
+## Klasifikasi multikelas
+
+Klasifikasi multikelas digunakan untuk memprediksi kelas mana dari beberapa kemungkinan kelas pengamatan yang berada. Sebagai teknik pembelajaran mesin yang diawasi, ini mengikuti proses melatih, memvalidasi, dan mengevaluasi berulang yang sama dengan regresi dan klasifikasi biner di mana subset data pelatihan ditahan untuk memvalidasi model terlatih.
+
+### Contoh - klasifikasi multikelas
+Algoritme klasifikasi multikelas digunakan untuk menghitung nilai probabilitas untuk beberapa label kelas, memungkinkan model untuk memprediksi kelas yang paling mungkin untuk pengamatan tertentu.
+
+Mari kita jelajahi contoh di mana kita memiliki beberapa pengamatan penguin, di mana panjang sirip (x) setiap penguin dicatat. Untuk setiap pengamatan, data termasuk spesies penguin (y), yang dikodekan sebagai berikut:
+
+* 0: Adelie
+* 1: Gentoo
+* 2: Tali dagu
+
+![image](https://github.com/user-attachments/assets/7164a2c2-4a6a-4e24-855c-fe00f802f905)
+
+### Melatih model klasifikasi multikelas
+Untuk melatih model klasifikasi multikelas, kita perlu menggunakan algoritma untuk menyesuaikan data pelatihan ke fungsi yang menghitung nilai probabilitas untuk setiap kelas yang mungkin. Ada dua jenis algoritma yang dapat Anda gunakan untuk melakukan ini:
+
+* Algoritma One-vs-Rest (OvR)
+* Algoritma multinomial
+
+### Algoritma One-vs-Rest (OvR)
+
+Algoritme One-vs-Rest melatih fungsi klasifikasi biner untuk setiap kelas, masing-masing menghitung probabilitas bahwa pengamatan adalah contoh kelas target. Setiap fungsi menghitung probabilitas pengamatan menjadi kelas tertentu dibandingkan dengan kelas lainnya. Untuk model klasifikasi spesies penguin kami, algoritma pada dasarnya akan membuat tiga fungsi klasifikasi biner:
+
+* f0(x) = P(y=0 | x)
+* f1(x) = P(y=1 | x)
+* f2(x) = P(y=2 | x)
+
+Each algorithm produces a sigmoid function that calculates a probability value between 0.0 and 1.0. A model trained using this kind of algorithm predicts the class for the function that produces the highest probability output.
+
+### Algoritma multinomial
+
+As an alternative approach is to use a multinomial algorithm, which creates a single function that returns a multi-valued output. The output is a vector (an array of values) that contains the probability distribution for all possible classes - with a probability score for each class which when totaled add up to 1.0:
+
+f(x) =[P(y=0|x), P(y=1|x), P(y=2|x)]
+
+An example of this kind of function is a softmax function, which could produce an output like the following example:
+
+[0.2, 0.3, 0.5]
+
+The elements in the vector represent the probabilities for classes 0, 1, and 2 respectively; so in this case, the class with the highest probability is 2.
+
+Regardless of which type of algorithm is used, the model uses the resulting function to determine the most probable class for a given set of features (x) and predicts the corresponding class label (y).
+
+###  Evaluating a multiclass classification model
+You can evaluate a multiclass classifier by calculating binary classification metrics for each individual class. Alternatively, you can calculate aggregate metrics that take all classes into account.
+
+Let's assume that we've validated our multiclass classifier, and obtained the following results:
+
+![image](https://github.com/user-attachments/assets/179f7b6e-6ed3-4655-ab48-c62080c5d643)
+
+The confusion matrix for a multiclass classifier is similar to that of a binary classifier, except that it shows the number of predictions for each combination of predicted (ŷ) and actual class labels (y):
+
+![image](https://github.com/user-attachments/assets/b9d5b871-0f3a-48aa-bd38-00a0e3fdb228)
+
+From this confusion matrix, we can determine the metrics for each individual class as follows:
+
+![image](https://github.com/user-attachments/assets/5e356c49-01ab-4b7e-82c0-725090469220)
+
+To calculate the overall accuracy, recall, and precision metrics, you use the total of the TP, TN, FP, and FN metrics:
+
+* Overall accuracy = (13+6)÷(13+6+1+1) = 0.90
+* Overall recall = 6÷(6+1) = 0.86
+* Overall precision = 6÷(6+1) = 0.86
+
+The overall F1-score is calculated using the overall recall and precision metrics:
+
+* Overall F1-score = (2x0.86x0.86)÷(0.86+0.86) = 0.86
+
+## Clustering
+Pengklusteran adalah bentuk pembelajaran mesin tanpa pengawasan di mana pengamatan dikelompokkan ke dalam kluster berdasarkan kesamaan dalam nilai data, atau fiturnya. Pembelajaran mesin semacam ini dianggap tanpa pengawasan karena tidak menggunakan nilai label yang diketahui sebelumnya untuk melatih model. Dalam model pengelompokan, label adalah kluster tempat pengamatan ditetapkan, hanya berdasarkan fitur-fiturnya.
+
+
+
+
+
 
 
 
