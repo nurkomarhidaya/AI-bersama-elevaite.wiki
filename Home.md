@@ -12,7 +12,7 @@ Sederhananya, AI adalah perangkat lunak yang meniru perilaku dan kemampuan manus
 * Penambangan pengetahuan - Kemampuan dalam AI untuk mengekstrak informasi dari volume besar data yang seringkali tidak terstruktur untuk membuat penyimpanan pengetahuan yang dapat dicari.
 * AI generatif - Kemampuan dalam AI yang membuat konten orisinal dalam berbagai format termasuk bahasa alami, gambar, kode, dan banyak lagi.
 
-Memahami pembelajaran mesin
+## Memahami pembelajaran mesin
 
 Machine Learning adalah dasar untuk sebagian besar solusi AI. Sejak tahun 1950-an, para peneliti, sering dikenal sebagai ilmuwan data, telah mengerjakan pendekatan yang berbeda untuk AI. Sebagian besar aplikasi AI modern berasal dari pembelajaran mesin, cabang AI yang menggabungkan ilmu komputer dan matematika.
 
@@ -104,3 +104,59 @@ Kecerdasan Dokumen adalah bidang AI yang berhubungan dengan pengelolaan, pemrose
 Anda dapat menggunakan Microsoft Azure AI Document Intelligence untuk membangun solusi yang mengelola dan mempercepat pengumpulan data dari dokumen yang dipindai. Fitur Azure AI Document Intelligence membantu mengotomatiskan pemrosesan dokumen dalam aplikasi dan alur kerja, meningkatkan strategi berbasis data, dan memperkaya kemampuan pencarian dokumen. Anda dapat menggunakan model bawaan untuk menambahkan pemrosesan dokumen cerdas untuk faktur, tanda terima, kartu asuransi kesehatan, formulir pajak, dan lainnya. Anda juga dapat menggunakan Azure AI Document Intelligence untuk membuat model kustom dengan himpunan data berlabel Anda sendiri. Fitur layanan tersedia untuk digunakan dan diuji di Document Intelligence Studio dan bahasa pemrograman lainnya.
 
 ![image](https://github.com/user-attachments/assets/6e195b06-8bf7-4772-8ce8-2a885197d9db)
+
+# Penambangan Pengetahuan
+
+Penambangan pengetahuan adalah istilah yang digunakan untuk menggambarkan solusi yang melibatkan ekstraksi informasi dari volume besar data yang seringkali tidak terstruktur untuk membuat penyimpanan pengetahuan yang dapat dicari.
+
+# Penambangan pengetahuan di Microsoft Azure
+
+Salah satu solusi penambangan pengetahuan Microsoft adalah Azure AI Search, solusi pencarian perusahaan swasta yang memiliki alat untuk membangun indeks. Indeks kemudian dapat digunakan hanya untuk penggunaan internal, atau untuk mengaktifkan konten yang dapat dicari di aset internet yang menghadap publik.
+
+Azure AI Search dapat memanfaatkan kemampuan AI bawaan dari layanan Azure AI seperti pemrosesan gambar, kecerdasan dokumen, dan pemrosesan bahasa alami untuk mengekstrak data. Kemampuan AI produk memungkinkan untuk mengindeks dokumen yang sebelumnya tidak dapat dicari dan mengekstrak serta memunculkan wawasan dari data dalam jumlah besar dengan cepat.
+
+# Memahami AI generatif
+
+AI generatif menjelaskan kategori kemampuan dalam AI yang membuat konten orisinal. Orang biasanya berinteraksi dengan AI generatif yang telah dibangun ke dalam aplikasi obrolan. Aplikasi AI generatif menerima input bahasa alami, dan mengembalikan respons yang sesuai dalam berbagai format termasuk bahasa alami, gambar, kode, dan audio.
+
+# AI generatif di Microsoft Azure
+
+Di Microsoft Azure, Anda dapat menggunakan layanan Azure OpenAI untuk membangun solusi AI generatif. Azure OpenAI Service adalah solusi cloud Microsoft untuk menyebarkan, menyesuaikan, dan menghosting model AI generatif. Ini menyatukan model dan API mutakhir OpenAI terbaik dengan keamanan dan skalabilitas platform cloud Azure.
+
+Azure OpenAI mendukung banyak pilihan model dasar yang dapat melayani kebutuhan yang berbeda. Fitur layanan tersedia untuk digunakan dan diuji dengan Azure AI Foundry, platform Microsoft untuk merancang solusi AI tingkat perusahaan. Anda dapat menggunakan portal Azure AI Foundry untuk mengelola, mengembangkan, dan menyesuaikan model AI generatif.
+
+![image](https://github.com/user-attachments/assets/390a1bcf-bae2-40b7-a6ea-6898f9e0d595)
+![image](https://github.com/user-attachments/assets/23233274-c200-44a7-9a6f-4976f39a3e83)
+
+# Tantangan dan risiko dengan AI
+
+Kecerdasan Buatan adalah alat ampuh yang dapat digunakan untuk sangat bermanfaat bagi dunia. Namun, seperti alat apa pun, itu harus digunakan secara bertanggung jawab.
+
+Tabel berikut menunjukkan beberapa potensi tantangan dan risiko yang dihadapi pengembang aplikasi AI.
+![image](https://github.com/user-attachments/assets/882ce4bc-a06c-4001-9324-f9aee65d6b5c)
+
+# Pahami AI yang Bertanggung Jawab
+
+Di Microsoft, pengembangan perangkat lunak AI dipandu oleh serangkaian enam prinsip, yang dirancang untuk memastikan bahwa aplikasi AI memberikan solusi luar biasa untuk masalah sulit tanpa konsekuensi negatif yang tidak diinginkan.
+
+## Keadilan
+Sistem AI harus memperlakukan semua orang secara adil. Misalnya, Anda membuat model pembelajaran mesin untuk mendukung aplikasi persetujuan pinjaman untuk bank. Model harus memprediksi apakah pinjaman harus disetujui atau ditolak tanpa bias. Bias ini dapat didasarkan pada jenis kelamin, etnis, atau faktor lain yang mengakibatkan keuntungan atau kerugian yang tidak adil bagi kelompok pelamar tertentu.
+
+Azure Machine Learning menyertakan kemampuan untuk menafsirkan model dan mengukur sejauh mana setiap fitur data memengaruhi prediksi model. Kemampuan ini membantu ilmuwan data dan pengembang mengidentifikasi dan mengurangi bias dalam model.
+
+Contoh lain adalah implementasi Microsoft dari Responsible [AI dengan layanan Face](https://azure.microsoft.com/blog/responsible-ai-investments-and-safeguards-for-facial-recognition/), yang menghentikan kemampuan pengenalan wajah yang dapat digunakan untuk mencoba menyimpulkan keadaan emosional dan atribut identitas. Kemampuan ini, jika disalahgunakan, dapat membuat orang mengalami stereotip, diskriminasi, atau penolakan layanan yang tidak adil.
+
+## Keandalan dan keamanan
+Sistem AI harus bekerja dengan andal dan aman. Misalnya, pertimbangkan sistem perangkat lunak berbasis AI untuk kendaraan otonom; atau model pembelajaran mesin yang mendiagnosis gejala pasien dan merekomendasikan resep. Ketidakandalan dalam sistem semacam ini dapat mengakibatkan risiko besar bagi kehidupan manusia.
+
+Pengembangan aplikasi perangkat lunak berbasis AI harus menjalani pengujian yang ketat dan proses manajemen penerapan untuk memastikan bahwa mereka berfungsi seperti yang diharapkan sebelum dirilis.
+
+## Privasi dan keamanan
+Sistem AI harus aman dan menghormati privasi. Model pembelajaran mesin yang menjadi dasar sistem AI bergantung pada data dalam jumlah besar, yang mungkin berisi detail pribadi yang harus dirahasiakan. Bahkan setelah model dilatih dan sistem dalam produksi, privasi dan keamanan perlu dipertimbangkan. Karena sistem menggunakan data baru untuk membuat prediksi atau mengambil tindakan, baik data maupun keputusan yang dibuat dari data tersebut dapat tunduk pada masalah privasi atau keamanan.
+![image](https://github.com/user-attachments/assets/fe7491a2-2bb1-4e6a-ab42-44d13075dd62)
+
+## Inklusivitas
+Sistem AI harus memberdayakan semua orang dan melibatkan orang. AI harus membawa manfaat bagi semua bagian masyarakat, terlepas dari kemampuan fisik, jenis kelamin, orientasi seksual, etnis, atau faktor lainnya.
+
+## Transparansi
+Sistem AI harus dapat dimengerti. Pengguna harus sepenuhnya menyadari tujuan sistem, cara kerjanya, dan batasan apa yang mungkin diharapkan.
