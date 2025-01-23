@@ -46,3 +46,27 @@ Microsoft Azure menyediakan layanan Azure Machine Learning - platform berbasis c
 * Perancang Azure Machine Learning: antarmuka grafis yang memungkinkan pengembangan solusi pembelajaran mesin tanpa kode.
 * Visualisasi metrik data: menganalisis dan mengoptimalkan eksperimen Anda dengan visualisasi.
 * Notebook: tulis dan jalankan kode Anda sendiri di server Jupyter Notebook terkelola yang terintegrasi langsung di studio.
+
+# Memahami visi komputer
+
+Visi Komputer adalah area AI yang berhubungan dengan pemrosesan visual. Mari kita jelajahi beberapa kemungkinan yang dibawa oleh visi komputer.
+
+Aplikasi Seeing AI adalah contoh yang bagus dari kekuatan visi komputer. Dirancang untuk komunitas tunanetra dan penglihatan rendah, aplikasi Seeing AI memanfaatkan kekuatan AI untuk membuka dunia visual dan menggambarkan orang, teks, dan objek di sekitar.
+
+Lihat video berikut untuk mempelajari selengkapnya tentang Melihat AI.
+
+# Model dan kemampuan Visi Komputer
+
+Sebagian besar solusi visi komputer didasarkan pada model pembelajaran mesin yang dapat diterapkan pada input visual dari kamera, video, atau gambar. Tabel berikut menjelaskan tugas visi komputer yang umum.
+
+![image](https://github.com/user-attachments/assets/4950c222-2cfe-4fbd-841b-04a88929d2ac)
+![image](https://github.com/user-attachments/assets/9b23561b-c0c5-458c-9c86-c059dd23fb80)
+![image](https://github.com/user-attachments/assets/174622c0-b9f1-4435-8bd1-95636c292001)
+
+# Layanan visi komputer di Microsoft Azure
+
+Anda dapat menggunakan Microsoft Azure AI Vision untuk mengembangkan solusi visi komputer. Fitur layanan tersedia untuk digunakan dan diuji di Azure Vision Studio dan bahasa pemrograman lainnya. Beberapa fitur Azure AI Vision meliputi:
+
+* Analisis Gambar: kemampuan untuk menganalisis gambar dan video, dan mengekstrak deskripsi, tag, objek, dan teks.
+* Wajah: kemampuan yang memungkinkan Anda membangun solusi deteksi wajah dan pengenalan wajah.
+* Optical Character Recognition (OCR): kemampuan untuk mengekstrak teks cetak atau tulisan tangan dari gambar, memungkinkan akses ke versi digital dari teks yang dipindai.
