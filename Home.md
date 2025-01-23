@@ -625,12 +625,12 @@ Klasifikasi, seperti regresi, adalah teknik pembelajaran mesin yang diawasi; dan
 
 Algoritme klasifikasi biner digunakan untuk melatih model yang memprediksi salah satu dari dua kemungkinan label untuk satu kelas. Pada dasarnya, memprediksi benar atau salah. Dalam sebagian besar skenario nyata, pengamatan data yang digunakan untuk melatih dan memvalidasi model terdiri dari beberapa nilai fitur (x) dan nilai y yang merupakan 1 atau 0.
 
-## Contoh - klasifikasi biner
+###  Contoh - klasifikasi biner
 Untuk memahami cara kerja klasifikasi biner, mari kita lihat contoh sederhana yang menggunakan fitur tunggal (x) untuk memprediksi apakah label y adalah 1 atau 0. Dalam contoh ini, kita akan menggunakan kadar glukosa darah pasien untuk memprediksi apakah pasien menderita diabetes atau tidak. Berikut adalah data yang akan kita gunakan untuk melatih model:
 
 ![image](https://github.com/user-attachments/assets/44334682-fb4a-43cf-8720-95d7b54d0b49)
 
-## Melatih model klasifikasi biner
+###  Melatih model klasifikasi biner
 Untuk melatih model, kita akan menggunakan algoritma untuk menyesuaikan data pelatihan ke fungsi yang menghitung probabilitas label kelas menjadi benar (dengan kata lain, bahwa pasien menderita diabetes). Probabilitas diukur sebagai nilai antara 0,0 dan 1,0, sehingga probabilitas total untuk semua kelas yang mungkin adalah 1,0. Jadi misalnya, jika probabilitas pasien menderita diabetes adalah 0,7, maka ada probabilitas yang sesuai 0,3 bahwa pasien tersebut tidak menderita diabetes.
 
 Ada banyak algoritma yang dapat digunakan untuk klasifikasi biner, seperti regresi logistik, yang memperoleh fungsi sigmoid (berbentuk S) dengan nilai antara 0,0 dan 1,0, seperti ini:
@@ -647,7 +647,7 @@ Untuk tiga dari enam pengamatan dalam data pelatihan, kita tahu bahwa y pasti be
 
 Diagram juga menyertakan garis horizontal untuk menunjukkan ambang batas di mana model berdasarkan fungsi ini akan memprediksi benar (1) atau salah (0). Ambang batas terletak di titik tengah untuk y (P(y) = 0,5). Untuk nilai apa pun pada titik ini atau di atasnya, model akan memprediksi benar (1); sedangkan untuk nilai apa pun di bawah titik ini akan memprediksi salah (0). Misalnya, untuk pasien dengan kadar glukosa darah 90, fungsi tersebut akan menghasilkan nilai probabilitas 0,9. Karena 0,9 lebih tinggi dari ambang batas 0,5, model akan memprediksi benar (1) - dengan kata lain, pasien diprediksi menderita diabetes.
 
-## Mengevaluasi model klasifikasi biner
+###  Mengevaluasi model klasifikasi biner
 Seperti halnya regresi, saat melatih model klasifikasi biner, Anda menahan subset data acak yang dapat digunakan untuk memvalidasi model terlatih. Mari kita asumsikan kita menahan data berikut untuk memvalidasi pengklasifikasi diabetes kita:
 
 ![image](https://github.com/user-attachments/assets/81db8ff0-45e7-4333-9a1a-d28abf02e436)
@@ -660,7 +660,7 @@ Berdasarkan apakah probabilitas yang dihitung oleh fungsi berada di atas atau di
 
 ![image](https://github.com/user-attachments/assets/ff8c75c4-7e9f-486e-9395-8c4099f8a80f)
 
-## Metrik evaluasi klasifikasi biner
+###  Metrik evaluasi klasifikasi biner
 Langkah pertama dalam menghitung metrik evaluasi untuk model klasifikasi biner biasanya membuat matriks jumlah prediksi yang benar dan salah untuk setiap label kelas yang mungkin:
 
 ![image](https://github.com/user-attachments/assets/399a26b1-7d3a-4cb5-9e42-ead14a85a046)
@@ -673,7 +673,7 @@ Visualisasi ini disebut matriks kebingungan, dan menunjukkan total prediksi di m
 
 Susunan matriks kebingungan sedemikian rupa sehingga prediksi yang benar (benar) ditampilkan dalam garis diagonal dari kiri atas ke kanan bawah. Seringkali, intensitas warna digunakan untuk menunjukkan jumlah prediksi di setiap sel, jadi sekilas pada model yang memprediksi dengan baik akan mengungkapkan tren diagonal yang sangat teduh.
 
-## Ketepatan
+###  Ketepatan
 Metrik paling sederhana yang dapat Anda hitung dari matriks kebingungan adalah akurasi - proporsi prediksi yang dilakukan model dengan benar. Akurasi dihitung sebagai:
 
 (TN+TP) ÷ (TN+FN+FP+TP)
@@ -691,7 +691,7 @@ Jadi untuk data validasi kami, model klasifikasi diabetes menghasilkan prediksi 
 
 Akurasi pada awalnya mungkin tampak seperti metrik yang baik untuk mengevaluasi model, tetapi pertimbangkan hal ini. Misalkan 11% dari populasi menderita diabetes. Anda dapat membuat model yang selalu memprediksi 0, dan itu akan mencapai akurasi 89%, meskipun tidak melakukan upaya nyata untuk membedakan antara pasien dengan mengevaluasi fitur mereka. Yang benar-benar kita butuhkan adalah pemahaman yang lebih dalam tentang bagaimana kinerja model dalam memprediksi 1 untuk kasus positif dan 0 untuk kasus negatif.
 
-## Ingat
+###  Ingat
 Recall adalah metrik yang mengukur proporsi kasus positif yang diidentifikasi model dengan benar. Dengan kata lain, dibandingkan dengan jumlah pasien yang menderita diabetes, berapa banyak yang diprediksi model menderita diabetes?
 
 Rumus untuk penarikan adalah:
@@ -708,7 +708,7 @@ Untuk contoh diabetes kami:
 
 Jadi model kami dengan benar mengidentifikasi 75% pasien yang menderita diabetes sebagai diabetes.
 
-## Presisi
+###  Presisi
 Presisi adalah metrik yang mirip dengan recall, tetapi mengukur proporsi kasus positif yang diprediksi di mana label sebenarnya positif. Dengan kata lain, berapa proporsi pasien yang diprediksi oleh model untuk menderita diabetes yang sebenarnya menderita diabetes?
 
 Rumus presisi adalah:
@@ -726,7 +726,7 @@ Untuk contoh diabetes kami:
 Jadi 100% pasien yang diprediksi oleh model kami menderita diabetes sebenarnya menderita diabetes.
 
 
-## Skor F1
+###  Skor F1
 Skor F1 adalah metrik keseluruhan yang menggabungkan penarikan dan presisi. Rumus untuk skor F1 adalah:
 
 (2 x Presisi x Panggil) ÷ (Presisi + Panggil)
@@ -740,7 +740,7 @@ Untuk contoh diabetes kami:
 = 0,86
 
 
-## Area Di Bawah Kurva (AUC)
+###  Area Di Bawah Kurva (AUC)
 Nama lain untuk penarikan adalah tingkat positif sejati (TPR), dan ada metrik setara yang disebut tingkat positif palsu (FPR) yang dihitung sebagai FP÷(FP+TN). Kita sudah tahu bahwa TPR untuk model kita saat menggunakan ambang batas 0,5 adalah 0,75, dan kita dapat menggunakan rumus FPR untuk menghitung nilai 0÷2 = 0.
 
 Tentu saja, jika kita mengubah ambang batas di mana model memprediksi benar (1), itu akan mempengaruhi jumlah prediksi positif dan negatif; dan oleh karena itu mengubah metrik TPR dan FPR. Metrik ini sering digunakan untuk mengevaluasi model dengan memplot kurva karakteristik operator yang diterima (ROC) yang membandingkan TPR dan FPR untuk setiap nilai ambang batas yang mungkin antara 0,0 dan 1,0:
