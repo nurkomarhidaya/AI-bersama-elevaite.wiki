@@ -172,3 +172,9 @@ Untuk sumber daya lainnya untuk membantu Anda mempraktikkan prinsip AI yang bert
 Untuk melihat kebijakan ini beraksi, Anda dapat membaca tentang [kerangka kerja Microsoft untuk membangun sistem AI secara bertanggung jawab](https://blogs.microsoft.com/on-the-issues/2022/06/21/microsofts-framework-for-building-ai-systems-responsibly/).
 
 ![image](https://github.com/user-attachments/assets/02c0b7c0-d841-4f45-8854-68ff057362fa)
+
+## Ringkasan
+
+Kecerdasan Buatan memungkinkan penciptaan solusi yang kuat untuk berbagai jenis masalah. Sistem AI dapat menunjukkan karakteristik manusia untuk menganalisis dunia di sekitar mereka, membuat prediksi atau kesimpulan, dan menindaklanjutinya dengan cara yang hanya bisa kita bayangkan beberapa waktu lalu.
+
+Dengan kekuatan ini, datanglah tanggung jawab. Sebagai pengembang solusi AI, kita harus menerapkan prinsip-prinsip yang memastikan bahwa setiap orang mendapat manfaat dari AI tanpa merugikan individu atau bagian masyarakat mana pun.
