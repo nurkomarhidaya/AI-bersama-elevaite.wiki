@@ -20,7 +20,7 @@ Mari kita mulai dengan melihat contoh dunia nyata tentang bagaimana pembelajaran
 
 Teknik pertanian berkelanjutan sangat penting untuk memaksimalkan produksi pangan sekaligus melindungi lingkungan yang rapuh. The Yield, sebuah perusahaan teknologi pertanian yang berbasis di Australia, menggunakan sensor, data, dan pembelajaran mesin untuk membantu petani membuat keputusan yang tepat terkait dengan cuaca, tanah, dan kondisi tanaman.
 
-# Cara kerja machine learning
+## Cara kerja machine learning
 
 ## Jadi bagaimana mesin belajar?
 
