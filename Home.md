@@ -824,7 +824,7 @@ The overall F1-score is calculated using the overall recall and precision metric
 ## Clustering
 Pengklusteran adalah bentuk pembelajaran mesin tanpa pengawasan di mana pengamatan dikelompokkan ke dalam kluster berdasarkan kesamaan dalam nilai data, atau fiturnya. Pembelajaran mesin semacam ini dianggap tanpa pengawasan karena tidak menggunakan nilai label yang diketahui sebelumnya untuk melatih model. Dalam model pengelompokan, label adalah kluster tempat pengamatan ditetapkan, hanya berdasarkan fitur-fiturnya.
 
-## Contoh - pengelompokan
+###  Contoh - pengelompokan
 
 Misalnya, misalkan seorang ahli botani mengamati sampel bunga dan mencatat jumlah daun dan kelopak bunga pada setiap bunga:
 
@@ -834,7 +834,7 @@ Tidak ada label yang diketahui dalam himpunan data, hanya dua fitur. Tujuannya b
 
 ![image](https://github.com/user-attachments/assets/bb29084a-f574-4291-9fdd-f82052b108f6)
 
-## Melatih model pengelompokan
+###  Melatih model pengelompokan
 
 Ada beberapa algoritma yang dapat Anda gunakan untuk pengelompokan. Salah satu algoritma yang paling umum digunakan adalah pengelompokan K-Means, yang terdiri dari langkah-langkah berikut:
 
@@ -849,7 +849,7 @@ Animasi berikut menunjukkan proses ini:
 
 ![image](https://github.com/user-attachments/assets/fdf6a470-f6a7-4565-bc24-81726f71f634)
 
-## Mengevaluasi model pengelompokan
+###  Mengevaluasi model pengelompokan
 Karena tidak ada label yang diketahui untuk membandingkan penetapan kluster yang diprediksi, evaluasi model pengklusteran didasarkan pada seberapa baik kluster yang dihasilkan dipisahkan satu sama lain.
 
 Ada beberapa metrik yang dapat Anda gunakan untuk mengevaluasi pemisahan klaster, termasuk:
