@@ -257,6 +257,171 @@ Untuk melihat efek filter dengan lebih jelas, berikut adalah contoh filter yang 
 
 Karena filter dikonvolitasi di seluruh gambar, manipulasi gambar semacam ini sering disebut sebagai penyaringan konvolusional. Filter yang digunakan dalam contoh ini adalah jenis filter tertentu (disebut filter laplace) yang menyoroti tepi pada objek dalam gambar. Ada banyak jenis filter lain yang dapat Anda gunakan untuk membuat blur, penajaman, inversi warna, dan efek lainnya.
 
+## Pembelajaran mesin untuk visi komputer
+
+Kemampuan untuk menggunakan filter untuk menerapkan efek pada gambar berguna dalam tugas pemrosesan gambar, seperti yang mungkin Anda lakukan dengan perangkat lunak pengeditan gambar. Namun, tujuan visi komputer seringkali untuk mengekstrak makna, atau setidaknya wawasan yang dapat ditindaklanjuti, dari gambar; yang memerlukan pembuatan model pembelajaran mesin yang dilatih untuk mengenali fitur berdasarkan volume besar gambar yang ada.
+
+## Jaringan saraf konvolusional (CNN)
+Salah satu arsitektur model pembelajaran mesin yang paling umum untuk visi komputer adalah jaringan saraf konvolusional (CNN), sejenis arsitektur pembelajaran mendalam. CNN menggunakan filter untuk mengekstrak peta fitur numerik dari gambar, lalu memasukkan nilai fitur ke dalam model pembelajaran mendalam untuk menghasilkan prediksi label. Misalnya, dalam skenario klasifikasi gambar, label mewakili subjek utama gambar (dengan kata lain, gambar apa ini?). Anda dapat melatih model CNN dengan gambar berbagai jenis buah (seperti apel, pisang, dan jeruk) sehingga label yang diprediksi adalah jenis buah dalam gambar tertentu.
+
+Selama proses pelatihan untuk CNN, kernel filter awalnya ditentukan menggunakan nilai bobot yang dihasilkan secara acak. Kemudian, seiring berjalannya proses pelatihan, prediksi model dievaluasi terhadap nilai label yang diketahui, dan bobot filter disesuaikan untuk meningkatkan akurasi. Akhirnya, model klasifikasi gambar buah terlatih menggunakan bobot filter yang paling baik mengekstrak fitur yang membantu mengidentifikasi berbagai jenis buah.
+
+Diagram berikut mengilustrasikan cara kerja CNN untuk model klasifikasi gambar:
+
+![image](https://github.com/user-attachments/assets/d5cfdf50-e59e-4ec9-9725-d29ba1fdd59d)
+
+1. Gambar dengan label yang diketahui (misalnya, 0: apel, 1: pisang, atau 2: oranye) dimasukkan ke dalam jaringan untuk melatih model.
+2. Satu atau lebih lapisan filter digunakan untuk mengekstrak fitur dari setiap gambar saat diumpankan melalui jaringan. Kernel filter dimulai dengan bobot yang ditetapkan secara acak dan menghasilkan array nilai numerik yang disebut peta fitur.
+3. Peta fitur diratakan menjadi array dimensi tunggal dari nilai fitur.
+4. Nilai fitur dimasukkan ke dalam jaringan saraf yang terhubung sepenuhnya.
+5. Lapisan keluaran jaringan saraf menggunakan fungsi softmax atau serupa untuk menghasilkan hasil yang berisi nilai probabilitas untuk setiap kelas yang mungkin, misalnya [0,2, 0,5, 0,3].
+
+Selama pelatihan, probabilitas keluaran dibandingkan dengan label kelas aktual - misalnya, gambar pisang (kelas 1) harus memiliki nilai [0,0, 1,0, 0,0]. Perbedaan antara skor kelas yang diprediksi dan aktual digunakan untuk menghitung kerugian dalam model, dan bobot dalam jaringan saraf yang terhubung sepenuhnya dan kernel filter di lapisan ekstraksi fitur dimodifikasi untuk mengurangi kerugian.
+
+Proses pelatihan berulang selama beberapa zaman sampai serangkaian bobot yang optimal telah dipelajari. Kemudian, bobot disimpan dan model dapat digunakan untuk memprediksi label untuk gambar baru yang labelnya tidak diketahui.
+
+![image](https://github.com/user-attachments/assets/b0ab3ca4-9950-4379-aeb4-ea9bee34e200)
+
+## Trafo dan model multi-modal
+CNN telah menjadi inti dari solusi visi komputer selama bertahun-tahun. Meskipun biasanya digunakan untuk memecahkan masalah klasifikasi gambar seperti yang dijelaskan sebelumnya, mereka juga merupakan dasar untuk model visi komputer yang lebih kompleks. Misalnya, model deteksi objek menggabungkan lapisan ekstraksi fitur CNN dengan identifikasi wilayah yang diinginkan dalam gambar untuk menemukan beberapa kelas objek dalam gambar yang sama.
 
 
+## Transformers
+Sebagian besar kemajuan dalam visi komputer selama beberapa dekade telah didorong oleh peningkatan model berbasis CNN. Namun, dalam disiplin AI lain - pemrosesan bahasa alami (NLP), jenis arsitektur jaringan saraf lainnya, yang disebut transformator telah memungkinkan pengembangan model canggih untuk bahasa. Transformer bekerja dengan memproses data dalam jumlah besar, dan mengkodekan token bahasa (mewakili kata atau frasa individual) sebagai penyematan berbasis vektor (array nilai numerik). Anda dapat menganggap penyematan sebagai mewakili sekumpulan dimensi yang masing-masing mewakili beberapa atribut semantik token. Penyematan dibuat sedemikian rupa sehingga token yang biasa digunakan dalam konteks yang sama lebih dekat secara dimensi daripada kata-kata yang tidak terkait.
+
+Sebagai contoh sederhana, diagram berikut menunjukkan beberapa kata yang dikodekan sebagai vektor tiga dimensi, dan diplot dalam ruang 3D:
+
+![image](https://github.com/user-attachments/assets/d481fa9b-7b88-49ab-8a73-583731c59304)
+
+Token yang secara semantik serupa dikodekan dalam posisi yang sama, menciptakan model bahasa semantik yang memungkinkan untuk membangun solusi NLP yang canggih untuk analisis teks, terjemahan, pembuatan bahasa, dan tugas lainnya.
+
+![image](https://github.com/user-attachments/assets/237abb0c-d39f-4a6a-ac04-1522516df12d)
+
+## Model multi-modal
+
+Keberhasilan transformator sebagai cara untuk membangun model bahasa telah membuat para peneliti AI mempertimbangkan apakah pendekatan yang sama akan efektif untuk data gambar. Hasilnya adalah pengembangan model multi-modal, di mana model dilatih menggunakan volume besar gambar berteks, tanpa label tetap. Encoder gambar mengekstrak fitur dari gambar berdasarkan nilai piksel dan menggabungkannya dengan penyematan teks yang dibuat oleh encoder bahasa. Model keseluruhan merangkum hubungan antara penyematan token bahasa alami dan fitur gambar, seperti yang ditunjukkan di sini:
+
+![image](https://github.com/user-attachments/assets/fbe76116-9e05-41af-921b-9bfee6d169b8)
+
+Model Microsoft Florence adalah model seperti itu. Dilatih dengan volume besar gambar teks dari Internet, ini mencakup encoder bahasa dan encoder gambar. Florence adalah contoh model fondasi. Dengan kata lain, model umum yang telah dilatih sebelumnya di mana Anda dapat membangun beberapa model adaptif untuk tugas-tugas spesialis. Misalnya, Anda dapat menggunakan Florence sebagai model dasar untuk model adaptif yang melakukan:
+
+* Klasifikasi gambar: Mengidentifikasi kategori mana gambar berada.
+* Deteksi objek: Menemukan objek individual dalam gambar.
+* Keterangan: Menghasilkan deskripsi gambar yang sesuai.
+* Menandai : Menyusun daftar tag teks yang relevan untuk gambar.
+
+![image](https://github.com/user-attachments/assets/c907a19e-828a-4964-a96e-00f11a532f8f)
+
+Model multi-modal seperti Florence berada di ujung tombak visi komputer dan AI pada umumnya, dan diharapkan dapat mendorong kemajuan dalam jenis solusi yang dimungkinkan oleh AI.
+
+## Visi Azure AI
+Meskipun Anda dapat melatih model pembelajaran mesin Anda sendiri untuk visi komputer, arsitektur untuk model visi komputer bisa jadi rumit; Dan Anda memerlukan volume gambar pelatihan dan daya komputasi yang signifikan untuk melakukan proses pelatihan.
+
+Layanan Azure AI Vision Microsoft menyediakan model visi komputer bawaan dan dapat disesuaikan yang didasarkan pada model fondasi Florence dan menyediakan berbagai kemampuan yang kuat. Dengan Azure AI Vision, Anda dapat membuat solusi visi komputer yang canggih dengan cepat dan mudah; Memanfaatkan fungsionalitas "siap pakai" untuk banyak skenario visi komputer umum, sambil mempertahankan kemampuan untuk membuat model kustom menggunakan gambar Anda sendiri.
+
+## Sumber daya Azure untuk layanan Azure AI Vision
+Untuk menggunakan Azure AI Vision, Anda perlu membuat sumber daya untuk itu di langganan Azure Anda. Anda dapat menggunakan salah satu jenis sumber daya berikut:
+
+* Azure AI Vision: Sumber daya khusus untuk layanan Azure AI Vision. Gunakan jenis sumber daya ini jika Anda tidak berniat menggunakan layanan Azure AI lainnya, atau jika Anda ingin melacak pemanfaatan dan biaya untuk sumber daya Azure AI Vision Anda secara terpisah.
+* Layanan Azure AI: Sumber daya umum yang mencakup Azure AI Vision bersama dengan banyak layanan Azure AI lainnya; seperti Azure AI Language, Azure AI Custom Vision, Azure AI Translator, dan lain-lain. Gunakan jenis sumber daya ini jika Anda berencana menggunakan beberapa layanan AI dan ingin menyederhanakan administrasi dan pengembangan.
+
+## Menganalisis gambar dengan layanan Azure AI Vision
+Setelah membuat sumber daya yang sesuai di langganan Anda, Anda dapat mengirimkan gambar ke layanan Azure AI Vision untuk melakukan berbagai tugas analitis.
+
+Azure AI Vision mendukung beberapa kemampuan analisis gambar, termasuk:
+
+* Pengenalan karakter optik (OCR) - mengekstrak teks dari gambar.
+* Membuat keterangan dan deskripsi gambar.
+* Deteksi ribuan objek umum dalam gambar.
+* Memberi tag pada fitur visual dalam gambar
+
+Tugas-tugas ini, dan banyak lagi, dapat dilakukan di [Azure AI Vision Studio](https://portal.vision.cognitive.azure.com/gallery/featured). 
+
+![image](https://github.com/user-attachments/assets/6e288ae9-f5bb-4f99-af00-b2159c780c1e)
+
+## Pengenalan karakter optik
+
+Layanan Azure AI Vision dapat menggunakan kemampuan pengenalan karakter optik (OCR) untuk mendeteksi teks dalam gambar. Misalnya, pertimbangkan gambar label nutrisi berikut pada produk di toko kelontong:
+
+![image](https://github.com/user-attachments/assets/e58fbbef-bcd9-4383-b567-6aff0583f3cc)
+
+Layanan Azure AI Vision dapat menganalisis gambar ini dan mengekstrak teks berikut:
+
+![image](https://github.com/user-attachments/assets/eed11939-9d12-4037-a54b-d37ee565786a)
+
+## Mendeskripsikan gambar dengan keterangan
+
+Azure AI Vision memiliki kemampuan untuk menganalisis gambar, mengevaluasi objek yang terdeteksi, dan menghasilkan frasa atau kalimat yang dapat dibaca manusia yang dapat menjelaskan apa yang terdeteksi dalam gambar. Misalnya, pertimbangkan gambar berikut:
+
+![image](https://github.com/user-attachments/assets/023fc599-b98b-492f-b094-7f2588c2dfcf)
+
+Azure AI Vision mengembalikan keterangan berikut untuk gambar ini:
+
+Seorang pria melompat di atas skateboard
+
+## Mendeteksi objek umum dalam gambar
+
+Azure AI Vision dapat mengidentifikasi ribuan objek umum dalam gambar. Misalnya, ketika digunakan untuk mendeteksi objek dalam gambar skateboarder yang dibahas sebelumnya, Azure AI Vision mengembalikan prediksi berikut:
+
+* Skateboard (90.40%)
+* Orang (95,5%)
+
+Prediksi mencakup skor kepercayaan yang menunjukkan probabilitas yang telah dihitung model untuk objek yang diprediksi.
+
+Selain label objek yang terdeteksi dan probabilitasnya, Azure AI Vision mengembalikan koordinat kotak pembatas yang menunjukkan bagian atas, kiri, lebar, dan tinggi objek yang terdeteksi. Anda dapat menggunakan koordinat ini untuk menentukan di mana dalam gambar setiap objek terdeteksi, seperti ini:
+
+![image](https://github.com/user-attachments/assets/11cabc06-25ba-4a1a-a1f1-1259c83bd96b)
+
+## Menandai fitur visual
+
+Azure AI Vision dapat menyarankan tag untuk gambar berdasarkan kontennya. Tag ini dapat dikaitkan dengan gambar sebagai metadata yang merangkum atribut gambar dan dapat berguna jika Anda ingin mengindeks gambar bersama dengan serangkaian istilah kunci yang mungkin digunakan untuk mencari gambar dengan atribut atau konten tertentu.
+
+Misalnya, tag yang ditampilkan untuk gambar pemain skateboard (dengan skor kepercayaan terkait) meliputi:
+
+* olahraga (99,60%)
+* orang (99,56%)
+* alas kaki (98.05%)
+* berseluncur (96.27%)
+* Papan (95.58%)
+* Peralatan skateboard (94,43%)
+* pakaian (94,02%)
+* dinding (93.81%)
+* skateboard (93,78%)
+* Pemain skateboard (93,25%)
+* Olahraga Individu (92,80%)
+* aksi jalanan (90,81%)
+* saldo (90,81%)
+* melompat (89,87%)
+* Peralatan Olahraga (88,61%)
+* Olahraga Ekstrem (88,35%)
+* Kickflip (88.18%)
+* aksi (87.27%)
+* skateboard (86.87%)
+* pemain pengganti (85,83%)
+* lutut (85,30%)
+* olahraga (85,24%)
+* papan panjang (84,61%)
+* longboarding (84.45%)
+* berkuda (73.37%)
+* sepatu roda (67,27%)
+* udara (64,83%)
+* muda (63.29%)
+* Luar ruangan (61.39%)
+
+## Melatih model kustom
+Jika model bawaan yang disediakan oleh Azure AI Vision tidak memenuhi kebutuhan Anda, Anda dapat menggunakan layanan untuk melatih model kustom untuk klasifikasi gambar atau deteksi objek. Azure AI Vision membangun model kustom pada model dasar yang telah dilatih sebelumnya, yang berarti Anda dapat melatih model canggih dengan menggunakan gambar pelatihan yang relatif sedikit.
+
+## Klasifikasi gambar
+Model klasifikasi gambar digunakan untuk memprediksi kategori, atau kelas gambar. Misalnya, Anda dapat melatih model untuk menentukan jenis buah yang ditampilkan dalam gambar, seperti ini:
+
+![image](https://github.com/user-attachments/assets/822b4842-bdc6-4928-9da2-51042aa5c112)
+
+## Deteksi objek
+Model deteksi objek mendeteksi dan mengklasifikasikan objek dalam gambar, mengembalikan koordinat kotak pembatas untuk menemukan setiap objek. Selain kemampuan deteksi objek bawaan di Azure AI Vision, Anda dapat melatih model deteksi objek kustom dengan gambar Anda sendiri. Misalnya, Anda dapat menggunakan foto buah untuk melatih model yang mendeteksi beberapa buah dalam gambar, seperti ini:
+
+![image](https://github.com/user-attachments/assets/8dbeb61f-a0d1-4084-8dd5-f434f14c893c)
+
+## Latihan - Menganalisis gambar di Vision Studio
+
+Jika Anda memiliki langganan Azure, Anda dapat menggunakan [Vision Studio](https://portal.vision.cognitive.azure.com/gallery/featured) untuk menjelajahi kemampuan Azure AI Vision.
 
