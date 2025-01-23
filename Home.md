@@ -38,7 +38,7 @@ Model pembelajaran mesin mencoba menangkap hubungan antar data. Misalnya, sebuah
 
 Pendekatan terhadap AI telah maju untuk menyelesaikan tugas-tugas dengan kompleksitas yang jauh lebih besar. Model kompleks ini membentuk dasar kemampuan AI.
 
-# Pembelajaran mesin di Microsoft Azure
+## Pembelajaran mesin di Microsoft Azure
 
 Microsoft Azure menyediakan layanan Azure Machine Learning - platform berbasis cloud untuk membuat, mengelola, dan menerbitkan model pembelajaran mesin. Azure Machine Learning Studio menawarkan beberapa pengalaman penulisan seperti:
 
@@ -47,7 +47,7 @@ Microsoft Azure menyediakan layanan Azure Machine Learning - platform berbasis c
 * Visualisasi metrik data: menganalisis dan mengoptimalkan eksperimen Anda dengan visualisasi.
 * Notebook: tulis dan jalankan kode Anda sendiri di server Jupyter Notebook terkelola yang terintegrasi langsung di studio.
 
-# Memahami visi komputer
+## Memahami visi komputer
 
 Visi Komputer adalah area AI yang berhubungan dengan pemrosesan visual. Mari kita jelajahi beberapa kemungkinan yang dibawa oleh visi komputer.
 
@@ -55,7 +55,7 @@ Aplikasi Seeing AI adalah contoh yang bagus dari kekuatan visi komputer. Diranca
 
 Lihat video berikut untuk mempelajari selengkapnya tentang Melihat AI.
 
-# Model dan kemampuan Visi Komputer
+## Model dan kemampuan Visi Komputer
 
 Sebagian besar solusi visi komputer didasarkan pada model pembelajaran mesin yang dapat diterapkan pada input visual dari kamera, video, atau gambar. Tabel berikut menjelaskan tugas visi komputer yang umum.
 
@@ -63,7 +63,7 @@ Sebagian besar solusi visi komputer didasarkan pada model pembelajaran mesin yan
 ![image](https://github.com/user-attachments/assets/9b23561b-c0c5-458c-9c86-c059dd23fb80)
 ![image](https://github.com/user-attachments/assets/174622c0-b9f1-4435-8bd1-95636c292001)
 
-# Layanan visi komputer di Microsoft Azure
+## Layanan visi komputer di Microsoft Azure
 
 Anda dapat menggunakan Microsoft Azure AI Vision untuk mengembangkan solusi visi komputer. Fitur layanan tersedia untuk digunakan dan diuji di Azure Vision Studio dan bahasa pemrograman lainnya. Beberapa fitur Azure AI Vision meliputi:
 
@@ -72,7 +72,7 @@ Anda dapat menggunakan Microsoft Azure AI Vision untuk mengembangkan solusi visi
 * Optical Character Recognition (OCR): kemampuan untuk mengekstrak teks cetak atau tulisan tangan dari gambar, memungkinkan akses ke versi digital dari teks yang dipindai.
 
 
-# Memahami pemrosesan bahasa alami
+## Memahami pemrosesan bahasa alami
 
 Pemrosesan bahasa alami (NLP) adalah bidang AI yang berkaitan dengan pembuatan perangkat lunak yang memahami bahasa tertulis dan lisan.
 
@@ -86,7 +86,7 @@ NLP memungkinkan Anda membuat perangkat lunak yang dapat:
 Misalnya, Starship Commander adalah game virtual reality (VR) dari Human Interact yang berlangsung di dunia fiksi ilmiah. Gim ini menggunakan pemrosesan bahasa alami untuk memungkinkan pemain mengontrol narasi dan berinteraksi dengan karakter dalam game dan sistem kapal luar angkasa.
 
 
-# Pemrosesan bahasa alami di Microsoft Azure
+## Pemrosesan bahasa alami di Microsoft Azure
 Anda dapat menggunakan Azure AI Language Microsoft untuk membangun solusi pemrosesan bahasa alami. Beberapa fitur Azure AI Language termasuk memahami dan menganalisis teks, melatih model bahasa percakapan yang dapat memahami perintah lisan atau berbasis teks, dan membangun aplikasi cerdas.
 
 Microsoft Azure AI Speech adalah layanan lain yang dapat digunakan untuk membangun solusi pemrosesan bahasa alami. Fitur Azure AI Speech mencakup pengenalan dan sintesis ucapan, terjemahan real-time, transkripsi percakapan, dan banyak lagi.
@@ -95,31 +95,31 @@ Azure AI Translator Microsoft menggunakan model Neural Machine Translation (NMT)
 
 Anda dapat menjelajahi fitur Azure AI Language di Azure Language Studio dan fitur Azure AI Speech di Azure Speech Studio. Fitur layanan tersedia untuk digunakan dan diuji di studio dan bahasa pemrograman lainnya.
 
-# Memahami kecerdasan dokumen dan penambangan pengetahuan
+## Memahami kecerdasan dokumen dan penambangan pengetahuan
 
 Kecerdasan Dokumen adalah bidang AI yang berhubungan dengan pengelolaan, pemrosesan, dan penggunaan volume tinggi dari berbagai data yang ditemukan dalam formulir dan dokumen. Kecerdasan dokumen memungkinkan Anda membuat perangkat lunak yang dapat mengotomatiskan pemrosesan kontrak, dokumen kesehatan, formulir keuangan, dan lainnya
 
-# Kecerdasan dokumen di Microsoft Azure
+## Kecerdasan dokumen di Microsoft Azure
 
 Anda dapat menggunakan Microsoft Azure AI Document Intelligence untuk membangun solusi yang mengelola dan mempercepat pengumpulan data dari dokumen yang dipindai. Fitur Azure AI Document Intelligence membantu mengotomatiskan pemrosesan dokumen dalam aplikasi dan alur kerja, meningkatkan strategi berbasis data, dan memperkaya kemampuan pencarian dokumen. Anda dapat menggunakan model bawaan untuk menambahkan pemrosesan dokumen cerdas untuk faktur, tanda terima, kartu asuransi kesehatan, formulir pajak, dan lainnya. Anda juga dapat menggunakan Azure AI Document Intelligence untuk membuat model kustom dengan himpunan data berlabel Anda sendiri. Fitur layanan tersedia untuk digunakan dan diuji di Document Intelligence Studio dan bahasa pemrograman lainnya.
 
 ![image](https://github.com/user-attachments/assets/6e195b06-8bf7-4772-8ce8-2a885197d9db)
 
-# Penambangan Pengetahuan
+## Penambangan Pengetahuan
 
 Penambangan pengetahuan adalah istilah yang digunakan untuk menggambarkan solusi yang melibatkan ekstraksi informasi dari volume besar data yang seringkali tidak terstruktur untuk membuat penyimpanan pengetahuan yang dapat dicari.
 
-# Penambangan pengetahuan di Microsoft Azure
+## Penambangan pengetahuan di Microsoft Azure
 
 Salah satu solusi penambangan pengetahuan Microsoft adalah Azure AI Search, solusi pencarian perusahaan swasta yang memiliki alat untuk membangun indeks. Indeks kemudian dapat digunakan hanya untuk penggunaan internal, atau untuk mengaktifkan konten yang dapat dicari di aset internet yang menghadap publik.
 
 Azure AI Search dapat memanfaatkan kemampuan AI bawaan dari layanan Azure AI seperti pemrosesan gambar, kecerdasan dokumen, dan pemrosesan bahasa alami untuk mengekstrak data. Kemampuan AI produk memungkinkan untuk mengindeks dokumen yang sebelumnya tidak dapat dicari dan mengekstrak serta memunculkan wawasan dari data dalam jumlah besar dengan cepat.
 
-# Memahami AI generatif
+## Memahami AI generatif
 
 AI generatif menjelaskan kategori kemampuan dalam AI yang membuat konten orisinal. Orang biasanya berinteraksi dengan AI generatif yang telah dibangun ke dalam aplikasi obrolan. Aplikasi AI generatif menerima input bahasa alami, dan mengembalikan respons yang sesuai dalam berbagai format termasuk bahasa alami, gambar, kode, dan audio.
 
-# AI generatif di Microsoft Azure
+## AI generatif di Microsoft Azure
 
 Di Microsoft Azure, Anda dapat menggunakan layanan Azure OpenAI untuk membangun solusi AI generatif. Azure OpenAI Service adalah solusi cloud Microsoft untuk menyebarkan, menyesuaikan, dan menghosting model AI generatif. Ini menyatukan model dan API mutakhir OpenAI terbaik dengan keamanan dan skalabilitas platform cloud Azure.
 
@@ -128,14 +128,14 @@ Azure OpenAI mendukung banyak pilihan model dasar yang dapat melayani kebutuhan 
 ![image](https://github.com/user-attachments/assets/390a1bcf-bae2-40b7-a6ea-6898f9e0d595)
 ![image](https://github.com/user-attachments/assets/23233274-c200-44a7-9a6f-4976f39a3e83)
 
-# Tantangan dan risiko dengan AI
+## Tantangan dan risiko dengan AI
 
 Kecerdasan Buatan adalah alat ampuh yang dapat digunakan untuk sangat bermanfaat bagi dunia. Namun, seperti alat apa pun, itu harus digunakan secara bertanggung jawab.
 
 Tabel berikut menunjukkan beberapa potensi tantangan dan risiko yang dihadapi pengembang aplikasi AI.
 ![image](https://github.com/user-attachments/assets/882ce4bc-a06c-4001-9324-f9aee65d6b5c)
 
-# Pahami AI yang Bertanggung Jawab
+## Pahami AI yang Bertanggung Jawab
 
 Di Microsoft, pengembangan perangkat lunak AI dipandu oleh serangkaian enam prinsip, yang dirancang untuk memastikan bahwa aplikasi AI memberikan solusi luar biasa untuk masalah sulit tanpa konsekuensi negatif yang tidak diinginkan.
 
