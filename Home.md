@@ -181,7 +181,8 @@ Dengan kekuatan ini, datanglah tanggung jawab. Sebagai pengembang solusi AI, kit
 
 ***
 
-# Dasar-dasar AI Microsoft Azure: Visi Komputer
+# Dasar-dasar AI Microsoft Azure: 
+## Visi Komputer
 
 Visi komputer adalah salah satu cabang dari kecerdasan buatan (AI) yang memungkinkan sistem perangkat lunak untuk melihat dunia secara visual melalui kamera, gambar, dan video. Di Microsoft Azure, ada beberapa layanan AI yang dapat membantu Anda memecahkan masalah visi komputer menggunakan campuran model pembelajaran mesin kustom dan solusi platform-as-a-service (PaaS).
 
@@ -193,5 +194,69 @@ Berikut adalah beberapa layanan utama yang ditawarkan oleh Azure dalam bidang vi
 Jika Anda tertarik untuk mempelajari lebih lanjut, Anda bisa mengunjungi [Microsoft Learn](https://learn.microsoft.com/id-id/training/paths/explore-computer-vision-microsoft-azure/) untuk jalur pembelajaran yang lebih mendalam.
 
 : [Dasar-Dasar AI Microsoft Azure: Visi Komputer](https://learn.microsoft.com/id-id/training/paths/explore-computer-vision-microsoft-azure/)
+
+## Perkenalan
+
+Visi komputer adalah salah satu area inti kecerdasan buatan (AI), dan berfokus pada penciptaan solusi yang memungkinkan aplikasi AI untuk "melihat" dunia dan memahaminya.
+
+Tentu saja, komputer tidak memiliki mata biologis yang bekerja seperti kita, tetapi mereka mampu memproses gambar; baik dari umpan kamera langsung atau dari foto atau video digital. Kemampuan untuk memproses gambar ini adalah kunci untuk menciptakan perangkat lunak yang dapat meniru persepsi visual manusia.
+
+Dalam modul ini, kita akan memeriksa beberapa prinsip dan teknik dasar yang mendasari visi komputer. Kami juga akan memperkenalkan Microsoft Azure AI Vision, layanan cloud yang dapat digunakan pengembang untuk membuat berbagai solusi visi komputer.
+
+## Gambar dan pemrosesan gambar
+
+Sebelum kita dapat mengeksplorasi pemrosesan gambar dan kemampuan visi komputer lainnya, ada baiknya untuk mempertimbangkan apa sebenarnya gambar dalam konteks data untuk program komputer.
+
+### Gambar sebagai array piksel
+Bagi komputer, gambar adalah array nilai piksel numerik. Misalnya, pertimbangkan array berikut:
+
+![image](https://github.com/user-attachments/assets/416445c5-3cf1-4bca-9159-a841afd177e4)
+
+Array terdiri dari tujuh baris dan tujuh kolom, yang mewakili nilai piksel untuk gambar piksel 7x7 (yang dikenal sebagai resolusi gambar). Setiap piksel memiliki nilai antara 0 (hitam) dan 255 (putih); dengan nilai di antara batas ini yang mewakili nuansa abu-abu. Gambar yang diwakili oleh array ini terlihat mirip dengan gambar berikut (diperbesar):
+
+![image](https://github.com/user-attachments/assets/5085f83e-0618-44a8-94f8-7239880eef8c)
+
+Array nilai piksel untuk gambar ini adalah dua dimensi (mewakili baris dan kolom, atau koordinat x dan y) dan mendefinisikan satu persegi panjang nilai piksel. Satu lapisan nilai piksel seperti ini mewakili gambar skala abu-abu. Pada kenyataannya, sebagian besar gambar digital bersifat multidimensi dan terdiri dari tiga lapisan (dikenal sebagai saluran) yang mewakili rona warna merah, hijau, dan biru (RGB). Misalnya, kita dapat merepresentasikan gambar berwarna dengan mendefinisikan tiga saluran nilai piksel yang membuat bentuk persegi yang sama dengan contoh skala abu-abu sebelumnya:
+
+![image](https://github.com/user-attachments/assets/890ab6e4-c0c7-48b7-a425-76ccd03a088b)
+![image](https://github.com/user-attachments/assets/58420981-013e-4c03-a4ea-14047b375acb)
+![image](https://github.com/user-attachments/assets/e3c74a27-6cb3-49e3-ae32-c2c422eca6b0)
+
+## Menggunakan filter untuk memproses gambar
+Cara umum untuk melakukan tugas pemrosesan gambar adalah dengan menerapkan filter yang memodifikasi nilai piksel gambar untuk menciptakan efek visual. Filter ditentukan oleh satu atau beberapa array nilai piksel, yang disebut kernel filter. Misalnya, Anda dapat menentukan filter dengan kernel 3x3 seperti yang ditunjukkan dalam contoh ini:
+
+![image](https://github.com/user-attachments/assets/6a9fc570-5eff-46c4-92f4-dd58fe530d1c)
+
+Kernel kemudian dikonvolvesi di seluruh gambar, menghitung jumlah tertimbang untuk setiap tambalan piksel 3x3 dan menetapkan hasilnya ke gambar baru. Lebih mudah untuk memahami cara kerja pemfilteran dengan menjelajahi contoh langkah demi langkah.
+
+Mari kita mulai dengan gambar skala abu-abu yang kita jelajahi sebelumnya:
+
+![image](https://github.com/user-attachments/assets/3e35fba9-346b-484f-84f9-0cb507cefb19)
+
+Pertama, kami menerapkan kernel filter ke patch kiri atas gambar, mengalikan setiap nilai piksel dengan nilai bobot yang sesuai dalam kernel dan menambahkan hasilnya:
+
+![image](https://github.com/user-attachments/assets/e7e58698-2081-427e-ad1d-21460e39d7eb)
+
+Hasil (-255) menjadi nilai pertama dalam array baru. Kemudian kita memindahkan kernel filter di sepanjang satu piksel ke kanan dan ulangi operasi:
+
+![image](https://github.com/user-attachments/assets/c98a88d7-a3dd-4ea7-800b-f7483dc963e0)
+
+Sekali lagi, hasilnya ditambahkan ke array baru, yang sekarang berisi dua nilai:
+
+![image](https://github.com/user-attachments/assets/bb64d3dd-3a88-4bb1-b0ab-e12a9e60d91e)
+
+Proses ini diulang hingga filter telah dikonvolitasi di seluruh gambar, seperti yang ditunjukkan dalam animasi ini:
+
+![image](https://github.com/user-attachments/assets/99c0e3b1-de5f-44ed-8818-510d24e86069)
+
+Filter dikonvolitasi di seluruh gambar, menghitung array nilai baru. Beberapa nilai mungkin berada di luar rentang nilai 0 hingga 255 piksel, sehingga nilainya disesuaikan agar sesuai dengan rentang tersebut. Karena bentuk filter, tepi luar piksel tidak dihitung, sehingga nilai padding (biasanya 0) diterapkan. Array yang dihasilkan mewakili gambar baru di mana filter telah mengubah gambar asli. Dalam hal ini, filter memiliki efek menyoroti tepi bentuk dalam gambar.
+
+Untuk melihat efek filter dengan lebih jelas, berikut adalah contoh filter yang sama yang diterapkan pada gambar nyata:
+
+![image](https://github.com/user-attachments/assets/44c9f661-452b-4654-869d-c22e9bfa8ad1)
+
+Karena filter dikonvolitasi di seluruh gambar, manipulasi gambar semacam ini sering disebut sebagai penyaringan konvolusional. Filter yang digunakan dalam contoh ini adalah jenis filter tertentu (disebut filter laplace) yang menyoroti tepi pada objek dalam gambar. Ada banyak jenis filter lain yang dapat Anda gunakan untuk membuat blur, penajaman, inversi warna, dan efek lainnya.
+
+
 
 
