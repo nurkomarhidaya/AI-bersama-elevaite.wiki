@@ -431,3 +431,45 @@ Visi komputer dibangun di atas analisis dan manipulasi nilai piksel numerik dala
 
 Meskipun Anda dapat membuat model pembelajaran mesin Anda sendiri untuk visi komputer, layanan Azure AI Vision menyediakan banyak kemampuan terlatih yang dapat Anda gunakan untuk menganalisis gambar, termasuk membuat keterangan deskriptif, mengekstrak tag yang relevan, mengidentifikasi objek, dan lainnya.
 
+# Apa itu Machine Learning ?
+
+Pembelajaran mesin dalam banyak hal merupakan persimpangan dari dua disiplin ilmu - ilmu data dan rekayasa perangkat lunak. Tujuan pembelajaran mesin adalah menggunakan data untuk membuat model prediktif yang dapat dimasukkan ke dalam aplikasi atau layanan perangkat lunak. Untuk mencapai tujuan ini, diperlukan kolaborasi antara ilmuwan data yang mengeksplorasi dan menyiapkan data sebelum menggunakannya untuk melatih model pembelajaran mesin, dan pengembang perangkat lunak yang mengintegrasikan model ke dalam aplikasi yang digunakan untuk memprediksi nilai data baru (proses yang dikenal sebagai inferensi).
+
+Dalam modul ini, Anda akan menjelajahi beberapa konsep inti yang menjadi dasar pembelajaran mesin, mempelajari cara mengidentifikasi berbagai jenis model pembelajaran mesin, dan memeriksa cara model pembelajaran mesin dilatih dan dievaluasi. Terakhir, Anda akan mempelajari cara menggunakan Microsoft Azure Machine Learning untuk melatih dan menyebarkan model pembelajaran mesin, tanpa perlu menulis kode apa pun.
+
+Pembelajaran mesin didasarkan pada teknik matematika dan statistik, beberapa di antaranya dijelaskan pada tingkat tinggi dalam modul ini. Jangan khawatir jika Anda bukan ahli matematika! Tujuan dari modul ini adalah untuk membantu Anda mendapatkan intuisi tentang cara kerja pembelajaran mesin - kami akan menjaga matematika seminimal mungkin yang diperlukan untuk memahami konsep inti.
+
+
+## Apa itu pembelajaran mesin?
+
+Pembelajaran mesin berasal dari statistik dan pemodelan data matematika. Ide mendasar pembelajaran mesin adalah menggunakan data dari pengamatan masa lalu untuk memprediksi hasil atau nilai yang tidak diketahui. Misalnya:
+
+* Pemilik toko es krim mungkin menggunakan aplikasi yang menggabungkan penjualan historis dan catatan cuaca untuk memprediksi berapa banyak es krim yang kemungkinan akan mereka jual pada hari tertentu, berdasarkan ramalan cuaca.
+* Seorang dokter mungkin menggunakan data klinis dari pasien sebelumnya untuk menjalankan tes otomatis yang memprediksi apakah pasien baru berisiko terkena diabetes berdasarkan faktor-faktor seperti berat badan, kadar glukosa darah, dan pengukuran lainnya.
+* Seorang peneliti di Antartika mungkin menggunakan pengamatan masa lalu untuk mengotomatiskan identifikasi spesies penguin yang berbeda (seperti Adelie, Gentoo, atau Chinstrap) berdasarkan pengukuran sirip burung, paruh burung, dan atribut fisik lainnya.
+
+## Pembelajaran mesin sebagai fungsi
+Karena pembelajaran mesin didasarkan pada matematika dan statistik, adalah umum untuk memikirkan model pembelajaran mesin dalam istilah matematika. Pada dasarnya, model pembelajaran mesin adalah aplikasi perangkat lunak yang merangkum fungsi untuk menghitung nilai output berdasarkan satu atau lebih nilai input. Proses mendefinisikan fungsi itu dikenal sebagai pelatihan. Setelah fungsi ditentukan, Anda dapat menggunakannya untuk memprediksi nilai baru dalam proses yang disebut inferensi.
+
+Mari kita jelajahi langkah-langkah yang terlibat dalam pelatihan dan inferensi.
+
+![image](https://github.com/user-attachments/assets/d18579b3-d655-41f4-8e01-764866e796ba)
+
+1. Data pelatihan terdiri dari pengamatan masa lalu. Dalam kebanyakan kasus, pengamatan mencakup atribut atau fitur yang diamati dari benda yang diamati, dan nilai yang diketahui dari benda yang ingin Anda latih model untuk memprediksi (dikenal sebagai label).
+
+Dalam istilah matematika, Anda akan sering melihat fitur yang dirujuk menggunakan nama variabel singkatan x, dan label yang disebut sebagai y. Biasanya, pengamatan terdiri dari beberapa nilai fitur, jadi x sebenarnya adalah vektor (array dengan banyak nilai), seperti ini: [x1,x2,x3,...].
+
+Untuk memperjelasnya, mari kita pertimbangkan contoh yang dijelaskan sebelumnya:
+* Dalam skenario penjualan es krim, tujuan kami adalah melatih model yang dapat memprediksi jumlah penjualan es krim berdasarkan cuaca. Pengukuran cuaca untuk hari itu (suhu, curah hujan, kecepatan angin, dan sebagainya) akan menjadi fitur (x), dan jumlah es krim yang terjual setiap hari akan menjadi label (y).
+* Dalam skenario medis, tujuannya adalah untuk memprediksi apakah pasien berisiko terkena diabetes atau tidak berdasarkan pengukuran klinis mereka. Pengukuran pasien (berat badan, kadar glukosa darah, dan sebagainya) adalah fitur (x), dan kemungkinan diabetes (misalnya, 1 untuk berisiko, 0 untuk tidak berisiko) adalah label (y).
+* Dalam skenario penelitian Antartika, kami ingin memprediksi spesies penguin berdasarkan atribut fisiknya. Ukuran utama penguin (panjang siripnya, lebar paruhnya, dan sebagainya) adalah fitur (x), dan spesies (misalnya, 0 untuk Adelie, 1 untuk Gentoo, atau 2 untuk Chinstrap) adalah label (y).
+
+
+2. Algoritma diterapkan pada data untuk mencoba menentukan hubungan antara fitur dan label, dan menggeneralisasi hubungan tersebut sebagai perhitungan yang dapat dilakukan pada x untuk menghitung y. Algoritma spesifik yang digunakan tergantung pada jenis masalah prediktif yang Anda coba selesaikan (lebih lanjut tentang ini nanti), tetapi prinsip dasarnya adalah mencoba menyesuaikan fungsi dengan data, di mana nilai fitur dapat digunakan untuk menghitung label.
+
+3. Hasil algoritma adalah model yang merangkum perhitungan yang diturunkan oleh algoritma sebagai fungsi - sebut saja f. Dalam notasi matematika:
+y = f(x)
+
+4. Sekarang setelah fase pelatihan selesai, model yang dilatih dapat digunakan untuk inferensi. Model ini pada dasarnya adalah program perangkat lunak yang merangkum fungsi yang dihasilkan oleh proses pelatihan. Anda dapat memasukkan sekumpulan nilai fitur, dan menerima sebagai output prediksi label yang sesuai. Karena output dari model adalah prediksi yang dihitung oleh fungsi, dan bukan nilai yang diamati, Anda akan sering melihat output dari fungsi yang ditampilkan sebagai ŷ (yang agak menyenangkan diucapkan sebagai "y-hat").
+
+
