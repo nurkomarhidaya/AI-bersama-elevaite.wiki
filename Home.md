@@ -911,6 +911,51 @@ Bobot dalam jaringan saraf sangat penting untuk cara menghitung nilai prediksi u
 ![image](https://github.com/user-attachments/assets/9e08b300-9a6a-4514-b676-61f29a23820a)
 
 
+# Azure Machine Learning
+
+Microsoft Azure Machine Learning adalah layanan cloud untuk melatih, menyebarkan, dan mengelola model pembelajaran mesin. Ini dirancang untuk digunakan oleh ilmuwan data, insinyur perangkat lunak, profesional devops, dan lainnya untuk mengelola siklus hidup end-to-end proyek pembelajaran mesin, termasuk:
+
+* Menjelajahi data dan mempersiapkannya untuk pemodelan.
+* Melatih dan mengevaluasi model pembelajaran mesin.
+* Mendaftarkan dan mengelola model terlatih.
+* Menyebarkan model terlatih untuk digunakan oleh aplikasi dan layanan.
+* Meninjau dan menerapkan prinsip dan praktik AI yang bertanggung jawab.
+
+## Fitur dan kemampuan Azure Machine Learning
+
+Azure Machine Learning menyediakan fitur dan kemampuan berikut untuk mendukung beban kerja pembelajaran mesin:
+* Penyimpanan terpusat dan pengelolaan kumpulan data untuk pelatihan dan evaluasi model.
+* Sumber daya komputasi sesuai permintaan tempat Anda dapat menjalankan pekerjaan pembelajaran mesin, seperti melatih model.
+* Pembelajaran mesin otomatis (AutoML), yang memudahkan untuk menjalankan beberapa pekerjaan pelatihan dengan algoritme dan parameter yang berbeda untuk menemukan model terbaik untuk data Anda.
+* Alat visual untuk menentukan alur yang diatur untuk proses seperti pelatihan model atau inferensi.
+* Integrasi dengan kerangka kerja pembelajaran mesin umum seperti MLflow, yang memudahkan pengelolaan pelatihan, evaluasi, dan penyebaran model dalam skala besar.
+* Dukungan bawaan untuk memvisualisasikan dan mengevaluasi metrik untuk AI yang bertanggung jawab, termasuk penjelasan model, penilaian keadilan, dan lainnya.
+
+## Menyediakan sumber daya Azure Machine Learning
+
+Sumber daya utama yang diperlukan untuk Azure Machine Learning adalah ruang kerja Azure Machine Learning, yang dapat Anda sediakan dalam langganan Azure. Sumber daya pendukung lainnya, termasuk akun penyimpanan, registri kontainer, komputer virtual, dan lainnya dibuat secara otomatis sesuai kebutuhan.
+
+Untuk membuat ruang kerja Azure Machine Learning, Anda dapat menggunakan portal Microsoft Azure, seperti yang ditunjukkan di sini:
+
+![image](https://github.com/user-attachments/assets/53ce85f2-9343-4c80-8b42-c0e5a31afdcf)
+
+## Studio Azure Machine Learning
+Setelah Anda menyediakan ruang kerja Azure Machine Learning, Anda dapat menggunakannya di studio Azure Machine Learning; Portal berbasis browser untuk mengelola sumber daya dan pekerjaan pembelajaran mesin Anda.
+
+Di studio Azure Machine Learning, Anda dapat (antara lain):
+* Mengimpor dan menjelajahi data.
+* Membuat dan menggunakan sumber daya komputasi.
+* Jalankan kode di buku catatan.
+* Gunakan alat visual untuk membuat pekerjaan dan alur.
+* Gunakan pembelajaran mesin otomatis untuk melatih model.
+* Lihat detail model terlatih, termasuk metrik evaluasi, informasi AI yang bertanggung jawab, dan parameter pelatihan.
+* Sebarkan model terlatih untuk inferensi berdasarkan permintaan dan batch.
+* Impor dan kelola model dari katalog model yang komprehensif.
+
+
+![image](https://github.com/user-attachments/assets/14a84b6a-f605-447b-9d8d-fc3b438afa0f)
+
+Cuplikan layar menunjukkan halaman Metrik untuk model terlatih di studio Azure Machine Learning, di mana Anda dapat melihat metrik evaluasi untuk model klasifikasi multikelas terlatih.
 
 
 
