@@ -425,6 +425,21 @@ Model deteksi objek mendeteksi dan mengklasifikasikan objek dalam gambar, mengem
 
 Jika Anda memiliki langganan Azure, Anda dapat menggunakan [Vision Studio](https://portal.vision.cognitive.azure.com/gallery/featured) untuk menjelajahi kemampuan Azure AI Vision.
 
+## Metrik pada model klasifikasi
+Untuk mengevaluasi model klasifikasi, ada beberapa metrik yang dapat Anda gunakan, tergantung pada jenis masalah dan tujuan evaluasi. Berikut adalah beberapa metrik umum yang sering digunakan:
+
+1. **Akurasi**: Persentase prediksi yang benar dari total prediksi. Cocok untuk dataset yang seimbang.
+2. **Presisi**: Rasio prediksi positif yang benar terhadap total prediksi positif. Berguna ketika biaya kesalahan positif tinggi.
+3. **Recall (Sensitivitas)**: Rasio prediksi positif yang benar terhadap total kasus positif sebenarnya. Penting ketika biaya kesalahan negatif tinggi.
+4. **F1-Score**: Harmonik rata-rata dari presisi dan recall. Berguna ketika Anda membutuhkan keseimbangan antara presisi dan recall.
+5. **Area Under the ROC Curve (AUC-ROC)**: Mengukur kemampuan model untuk membedakan antara kelas positif dan negatif. Semakin tinggi AUC, semakin baik model dalam membedakan kelas.
+6. **Confusion Matrix**: Tabel yang menunjukkan jumlah prediksi benar dan salah untuk setiap kelas. Berguna untuk memahami kesalahan spesifik yang dibuat oleh model.
+
+Setiap metrik memiliki kelebihan dan kekurangan, jadi penting untuk memilih metrik yang paling sesuai dengan konteks dan tujuan evaluasi Anda. Jika Anda memiliki dataset yang tidak seimbang, misalnya, presisi, recall, dan F1-score mungkin lebih informatif daripada akurasi.
+
+
+
+
 ## Ringkasan
 
 Visi komputer dibangun di atas analisis dan manipulasi nilai piksel numerik dalam gambar. Model pembelajaran mesin dilatih menggunakan gambar dalam jumlah besar untuk memungkinkan skenario visi komputer umum, seperti klasifikasi gambar, deteksi objek, penandaan gambar otomatis, pengenalan karakter optik, dan lain-lain
