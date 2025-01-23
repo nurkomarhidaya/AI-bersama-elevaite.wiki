@@ -425,3 +425,9 @@ Model deteksi objek mendeteksi dan mengklasifikasikan objek dalam gambar, mengem
 
 Jika Anda memiliki langganan Azure, Anda dapat menggunakan [Vision Studio](https://portal.vision.cognitive.azure.com/gallery/featured) untuk menjelajahi kemampuan Azure AI Vision.
 
+## Ringkasan
+
+Visi komputer dibangun di atas analisis dan manipulasi nilai piksel numerik dalam gambar. Model pembelajaran mesin dilatih menggunakan gambar dalam jumlah besar untuk memungkinkan skenario visi komputer umum, seperti klasifikasi gambar, deteksi objek, penandaan gambar otomatis, pengenalan karakter optik, dan lain-lain
+
+Meskipun Anda dapat membuat model pembelajaran mesin Anda sendiri untuk visi komputer, layanan Azure AI Vision menyediakan banyak kemampuan terlatih yang dapat Anda gunakan untuk menganalisis gambar, termasuk membuat keterangan deskriptif, mengekstrak tag yang relevan, mengidentifikasi objek, dan lainnya.
+
