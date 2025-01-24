@@ -1284,7 +1284,7 @@ Jika Anda telah selesai belajar, Anda dapat menghapus grup sumber daya atau sumb
 
 2. Klik Hapus grup sumber daya, ketik nama grup sumber daya untuk mengonfirmasi bahwa Anda ingin menghapusnya, lalu pilih Hapus. Anda juga dapat memilih untuk menghapus sumber daya individual dengan memilih sumber daya, mengklik tiga titik untuk melihat opsi lainnya, dan mengklik Hapus.
 
-# pemrosesan bahasa alami (NLP)
+# pemrosesan bahasa alami - Natural Language Processing (NLP)
 Pemrosesan bahasa alami mendukung aplikasi yang dapat melihat, mendengar, berbicara dengan, dan memahami pengguna. Dengan menggunakan layanan analitik teks, terjemahan, dan pemahaman bahasa, Microsoft Azure memudahkan pembuatan aplikasi yang mendukung bahasa alami.
 
 Agar sistem komputer dapat menafsirkan subjek teks dengan cara yang sama seperti manusia, mereka menggunakan pemrosesan bahasa alami (NLP), area dalam AI yang berhubungan dengan pemahaman bahasa tertulis atau lisan, dan merespons dengan cara yang sama. Analisis teks menggambarkan proses NLP yang mengekstrak informasi dari teks tidak terstruktur.
@@ -1454,45 +1454,7 @@ Jika Anda memiliki langganan Azure, Anda dapat menggunakan [Language Studio](htt
 Nota @
 Jika belum memilikinya, Anda dapat [mendaftar untuk langganan Azure](https://azure.microsoft.com/free), yang mencakup kredit gratis selama 30 hari pertama.
 
+![image](https://github.com/user-attachments/assets/9c05c7cc-aa14-4f35-8b0f-5b48d71a27d3)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## Ringkasan
+Dalam modul ini, Anda telah mempelajari tentang dasar-dasar analitik teks dan konsep seperti tokenisasi, analisis frekuensi, dan klasifikasi teks. Anda juga telah diperkenalkan dengan model bahasa semantik yang mengkodekan token bahasa sebagai vektor untuk mengelompokkan kata-kata terkait. Modul ini lebih lanjut mempelajari penerapan teknik ini dalam tugas pemrosesan bahasa alami seperti analisis teks, analisis sentimen, terjemahan mesin, peringkasan, dan solusi AI percakapan. Selain itu, Anda telah memperoleh wawasan tentang layanan Azure AI Language dan perannya dalam menyediakan kemampuan ini untuk analitik teks. Anda dapat mempelajari selengkapnya dari [Dokumentasi Bahasa Azure AI](https://learn.microsoft.com/en-us/azure/cognitive-services/text-analytics/overview)
