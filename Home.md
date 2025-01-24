@@ -1194,8 +1194,79 @@ Jika Anda memiliki langganan Azure, Anda dapat menggunakan [Vision Studio](https
 Nota@
 Jika belum memilikinya, Anda dapat [mendaftar untuk langganan Azure](https://azure.microsoft.com/free), yang mencakup kredit gratis selama 30 hari pertama.
 
+![image](https://github.com/user-attachments/assets/73e0a9a7-9a0c-45c8-9ad8-9d9eee4d3338)
 
+## Ringkasan
+Dalam modul ini, kami membahas konsep analisis wajah dan layanan Azure AI Face, yang menawarkan model yang telah dilatih sebelumnya untuk deteksi, pengenalan, dan analisis wajah. Kami meninjau kemampuan Face, termasuk deteksi aksesori, oklusi, dan lainnya. Kesimpulan utama dari modul ini termasuk memahami kapan harus memilih Face, dan akses terbatas fitur Face untuk mendukung prinsip Microsoft Responsible AI.
 
+Bacaan lebih lanjut:
+* [Layanan Azure AI Face](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-identity)
+* [Catatan Transparansi Wajah Azure AI](https://learn.microsoft.com/en-us/legal/cognitive-services/face/transparency-note)
+* [Visi Azure AI](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview)
+
+# Penggunaan OCR
+Misalkan Anda memiliki file gambar rambu jalan, iklan, atau tulisan di papan kapur. Mesin dapat membaca teks dalam gambar menggunakan pengenalan karakter optik (OCR), kemampuan kecerdasan buatan (AI) untuk memproses kata-kata dalam gambar menjadi teks yang dapat dibaca mesin.
+
+Dalam modul ini, kita akan fokus pada penggunaan teknologi OCR untuk mendeteksi teks dalam gambar dan mengubahnya menjadi format data berbasis teks, yang kemudian dapat disimpan, dicetak, atau digunakan sebagai input untuk pemrosesan atau analisis lebih lanjut.
+
+Mengotomatiskan pemrosesan teks dapat meningkatkan kecepatan dan efisiensi kerja dengan menghilangkan kebutuhan akan entri data manual. Kemampuan untuk mengenali teks cetak dan tulisan tangan dalam gambar bermanfaat dalam skenario seperti mencatat, mendigitalkan rekam medis atau dokumen sejarah, memindai cek untuk setoran bank, dan banyak lagi.
+
+## Mulai menggunakan Azure AI Vision
+Kemampuan sistem komputer untuk memproses teks tertulis dan cetak adalah area AI di mana visi komputer bersinggungan dengan pemrosesan bahasa alami. Kemampuan penglihatan diperlukan untuk "membaca" teks, dan kemudian kemampuan pemrosesan bahasa alami memahaminya.
+
+OCR adalah dasar pemrosesan teks dalam gambar dan menggunakan model pembelajaran mesin yang dilatih untuk mengenali bentuk individu sebagai huruf, angka, tanda baca, atau elemen teks lainnya. Sebagian besar pekerjaan awal untuk menerapkan kemampuan semacam ini dilakukan oleh layanan pos untuk mendukung penyortiran otomatis surat berdasarkan kode pos. Sejak itu, mutakhir untuk membaca teks telah berkembang, dan kami memiliki model yang mendeteksi teks cetak atau tulisan tangan dalam gambar dan membacanya baris demi baris dan kata demi kata.
+
+![image](https://github.com/user-attachments/assets/a6f89b42-23d6-4ae5-9b37-29dee09e2442)
+
+## Mesin OCR Azure AI Vision
+
+Layanan Azure AI Vision memiliki kemampuan untuk mengekstrak teks yang dapat dibaca mesin dari gambar. API Baca Azure AI Vision adalah mesin OCR yang mendukung ekstraksi teks dari gambar, PDF, dan file TIFF. OCR untuk gambar dioptimalkan untuk gambar umum non-dokumen yang memudahkan penyematan OCR dalam skenario pengalaman pengguna Anda.
+
+Read API, atau dikenal sebagai mesin Read OCR, menggunakan model pengenalan terbaru dan dioptimalkan untuk gambar yang memiliki jumlah teks yang signifikan atau memiliki noise visual yang cukup besar. Ini dapat secara otomatis menentukan model pengenalan yang tepat untuk digunakan dengan mempertimbangkan jumlah baris teks, gambar yang menyertakan teks, dan tulisan tangan.
+
+Mesin OCR mengambil file gambar dan mengidentifikasi kotak pembatas, atau koordinat, di mana item berada di dalam gambar. Dalam OCR, model mengidentifikasi kotak pembatas di sekitar apa pun yang tampak seperti teks dalam gambar.
+
+Memanggil Read API mengembalikan hasil yang disusun ke dalam hierarki berikut:
+* Halaman - Satu untuk setiap halaman teks, termasuk informasi tentang ukuran dan orientasi halaman.
+* Baris - Baris teks pada halaman.
+* Kata-kata - Kata-kata dalam baris teks, termasuk koordinat kotak pembatas dan teks itu sendiri.
+
+Setiap baris dan kata menyertakan koordinat kotak pembatas yang menunjukkan posisinya di halaman.
+
+![image](https://github.com/user-attachments/assets/8bed9a1c-b7fa-4aaa-a94a-7c9a78ba3b96)
+
+## Mulai menggunakan Vision Studio di Azure
+Untuk menggunakan layanan Azure AI Vision, Anda harus terlebih dahulu membuat sumber daya untuk layanan tersebut di langganan Azure Anda. Anda dapat menggunakan salah satu jenis sumber daya berikut:
+* Azure AI Vision: Sumber daya khusus untuk layanan visi. Gunakan jenis sumber daya ini jika Anda tidak berniat menggunakan layanan AI lainnya, atau jika Anda ingin melacak pemanfaatan dan biaya untuk sumber daya AI Vision Anda secara terpisah.
+* Layanan Azure AI: Sumber daya umum yang mencakup Azure AI Vision bersama dengan banyak layanan Azure AI lainnya seperti Azure AI Language, Azure AI Speech, dan lainnya. Gunakan jenis sumber daya ini jika Anda berencana untuk menggunakan beberapa layanan Azure AI dan ingin menyederhanakan administrasi dan pengembangan.
+
+Setelah Anda membuat sumber daya, ada beberapa cara untuk menggunakan API Baca Azure AI Vision:
+* Studio Visi
+* REST API
+* Kit Pengembangan Perangkat Lunak (SDK): Python, C#, JavaScript
+
+Di bawah ini kita akan fokus pada Vision Studio.
+
+## Azure AI Vision Studio
+Azure AI Vision Studio memberi Anda akses ke API Azure AI Vision melalui antarmuka pengguna grafis yang tidak memerlukan pengkodean untuk memulai.
+
+![image](https://github.com/user-attachments/assets/9024016b-f277-4ba8-98f6-600f4a8044fc)
+
+Saat membuka [Vision Studio](https://portal.vision.cognitive.azure.com/), Anda harus memilih sumber daya default. Sumber daya default Anda di Vision Studio harus berupa sumber daya layanan Azure AI, bukan sumber daya Azure AI Vision.
+
+Dari halaman beranda Vision Studio, Anda dapat memilih Pengenalan Karakter Optik dan ubin Ekstrak teks dari gambar untuk mencoba mesin Baca OCR. Sumber daya Anda mulai menimbulkan biaya penggunaan saat digunakan untuk mengembalikan hasil. Dengan menggunakan salah satu file Anda sendiri atau file sampel, Anda dapat melihat bagaimana mesin Baca OCR mengembalikan atribut yang terdeteksi. Atribut ini sesuai dengan apa yang dideteksi mesin di kotak pembatas.
+
+![image](https://github.com/user-attachments/assets/034dca86-8252-4599-b12f-0579dbe9c541)
+
+Di belakang layar, gambar dianalisis untuk fitur termasuk orang, teks, dan objek, dan ditandai dengan kotak pembatas. Informasi yang terdeteksi diproses dan hasilnya dikembalikan ke pengguna. Hasil mentah dikembalikan dalam JSON dan menyertakan informasi tentang lokasi kotak pembatas di halaman, dan teks yang terdeteksi. Perlu diingat bahwa Vision Studio dapat menampilkan contoh OCR, tetapi untuk membuat aplikasi OCR Anda sendiri, Anda perlu bekerja dengan SDK atau REST API.
+
+![image](https://github.com/user-attachments/assets/3c96140e-4267-4284-acc1-3db61b4738a9)
+
+## Latihan - Membaca teks di Vision Studio
+Jika Anda memiliki langganan Azure, Anda dapat menggunakan [Vision Studio](https://portal.vision.cognitive.azure.com/gallery/featured) untuk menjelajahi kemampuan Azure AI Vision.
+
+Nota@
+Jika belum memilikinya, Anda dapat [mendaftar untuk langganan Azure](https://azure.microsoft.com/free), yang mencakup kredit gratis selama 30 hari pertama.
 
 
 
