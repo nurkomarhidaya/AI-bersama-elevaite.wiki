@@ -1419,6 +1419,46 @@ dan
 
 > Ulasan 2: "Pengalaman bersantap kami di restoran ini adalah salah satu yang terburuk yang pernah saya alami. Pelayanannya lambat, dan makanannya mengerikan. Saya tidak akan pernah makan di tempat ini lagi."
 
+Skor sentimen untuk ulasan pertama mungkin berupa: Sentimen dokumen: positif Skor positif: .90 Skor netral: .10 Skor negatif: .00
+
+Ulasan kedua mungkin mengembalikan tanggapan: Sentimen dokumen: negatif Skor positif: .00 Skor netral: .00 Skor negatif: .99
+
+## Ekstraksi frasa kunci
+Ekstraksi frasa kunci mengidentifikasi poin-poin utama dari teks. Pertimbangkan skenario restoran yang dibahas sebelumnya. Jika Anda memiliki banyak survei, perlu waktu lama untuk membaca ulasan. Sebagai gantinya, Anda dapat menggunakan kemampuan ekstraksi frasa kunci dari layanan Bahasa untuk meringkas poin-poin utama.
+
+Anda mungkin menerima ulasan seperti:
+
+> "Kami makan malam di sini untuk perayaan ulang tahun dan memiliki pengalaman yang fantastis. Kami disambut oleh nyonya rumah yang ramah dan langsung dibawa ke meja kami. Suasananya santai, makanannya luar biasa, dan layanannya luar biasa. Jika Anda menyukai makanan enak dan layanan penuh perhatian, Anda harus mencoba tempat ini."
+
+Ekstraksi frasa kunci dapat memberikan beberapa konteks untuk ulasan ini dengan mengekstrak frasa berikut:
+* Perayaan ulang tahun
+* Pengalaman fantastis
+* Nyonya rumah yang ramah
+* Makanan enak
+* Layanan penuh perhatian
+* makan malam
+* meja
+* Suasana
+* tempat
+
+Selain menggunakan analisis sentimen untuk menentukan bahwa ini adalah ulasan positif, Anda juga dapat menggunakan layanan frasa kunci untuk mengidentifikasi elemen penting dari ulasan.
+
+## Membuat sumber daya untuk Azure AI Language
+Untuk menggunakan Azure AI Language dalam aplikasi, Anda harus menyediakan sumber daya yang sesuai di langganan Azure Anda. Anda dapat memilih salah satu jenis sumber daya berikut:
+* Sumber daya Bahasa - pilih jenis sumber daya ini jika Anda hanya berencana untuk menggunakan layanan Azure AI Language, atau jika Anda ingin mengelola akses dan penagihan untuk sumber daya secara terpisah dari layanan lain.
+* Sumber daya layanan Azure AI - pilih jenis sumber daya ini jika Anda berencana menggunakan Azure AI Language dalam kombinasi dengan layanan Azure AI lainnya, dan Anda ingin mengelola akses dan penagihan untuk layanan ini bersama-sama.
+
+## Latihan - Menganalisis teks dengan Language Studio
+Jika Anda memiliki langganan Azure, Anda dapat menggunakan [Language Studio](https://language.cognitive.azure.com/) untuk menjelajahi kemampuan Azure AI Language.
+
+Nota @
+Jika belum memilikinya, Anda dapat [mendaftar untuk langganan Azure](https://azure.microsoft.com/free), yang mencakup kredit gratis selama 30 hari pertama.
+
+
+
+
+
+
 
 
 
