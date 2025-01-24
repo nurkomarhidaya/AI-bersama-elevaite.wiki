@@ -1284,6 +1284,158 @@ Jika Anda telah selesai belajar, Anda dapat menghapus grup sumber daya atau sumb
 
 2. Klik Hapus grup sumber daya, ketik nama grup sumber daya untuk mengonfirmasi bahwa Anda ingin menghapusnya, lalu pilih Hapus. Anda juga dapat memilih untuk menghapus sumber daya individual dengan memilih sumber daya, mengklik tiga titik untuk melihat opsi lainnya, dan mengklik Hapus.
 
+# pemrosesan bahasa alami (NLP)
+Pemrosesan bahasa alami mendukung aplikasi yang dapat melihat, mendengar, berbicara dengan, dan memahami pengguna. Dengan menggunakan layanan analitik teks, terjemahan, dan pemahaman bahasa, Microsoft Azure memudahkan pembuatan aplikasi yang mendukung bahasa alami.
+
+Agar sistem komputer dapat menafsirkan subjek teks dengan cara yang sama seperti manusia, mereka menggunakan pemrosesan bahasa alami (NLP), area dalam AI yang berhubungan dengan pemahaman bahasa tertulis atau lisan, dan merespons dengan cara yang sama. Analisis teks menggambarkan proses NLP yang mengekstrak informasi dari teks tidak terstruktur.
+
+Pemrosesan bahasa alami dapat digunakan untuk membuat:
+* Penganalisis umpan media sosial yang mendeteksi sentimen untuk kampanye pemasaran produk.
+* Aplikasi pencarian dokumen yang merangkum dokumen dalam katalog.
+* Aplikasi yang mengekstrak merek dan nama perusahaan dari teks.
+
+Azure AI Language adalah layanan berbasis cloud yang menyertakan fitur untuk memahami dan menganalisis teks. Azure AI Language menyertakan berbagai fitur yang mendukung analisis sentimen, identifikasi frasa kunci, ringkasan teks, dan pemahaman bahasa percakapan.
+
+Dalam modul ini, Anda akan menjelajahi kemampuan analitik teks, dan bagaimana Anda dapat menggunakannya.
+
+## Memahami Analisis Teks
+Sebelum menjelajahi kemampuan analitik teks dari layanan Azure AI Language, mari kita periksa beberapa prinsip umum dan teknik umum yang digunakan untuk melakukan analisis teks dan tugas pemrosesan bahasa alami (NLP) lainnya.
+
+Beberapa teknik paling awal yang digunakan untuk menganalisis teks dengan komputer melibatkan analisis statistik dari tubuh teks (korpus) untuk menyimpulkan semacam makna semantik. Sederhananya, jika Anda dapat menentukan kata-kata yang paling umum digunakan dalam dokumen tertentu, Anda sering kali bisa mendapatkan gambaran yang baik tentang apa dokumen tersebut.
+
+## Tokenisasi
+Langkah pertama dalam menganalisis korpus adalah memecahnya menjadi token. Demi kesederhanaan, Anda dapat menganggap setiap kata yang berbeda dalam teks pelatihan sebagai token, meskipun pada kenyataannya, token dapat dibuat untuk kata-kata parsial, atau kombinasi kata dan tanda baca.
+
+Misalnya, pertimbangkan frasa ini dari pidato presiden AS yang terkenal: . Frasa ini dapat dipecah menjadi token berikut, dengan pengidentifikasi numerik:"we choose to go to the moon"
+
+![image](https://github.com/user-attachments/assets/8eed9836-8a57-4693-bfa5-75c9de9f3b28)
+
+Perhatikan bahwa (token nomor 3) digunakan dua kali dalam korpus. Frasa tersebut dapat diwakili oleh token {1,2,3,4,3,5,6}."to""we choose to go to the moon"
+
+Nota@
+Kami telah menggunakan contoh sederhana di mana token diidentifikasi untuk setiap kata yang berbeda dalam teks. Namun, pertimbangkan konsep-konsep berikut yang mungkin berlaku untuk tokenisasi tergantung pada jenis masalah NLP tertentu yang Anda coba selesaikan:
+
+* Normalisasi teks: Sebelum membuat token, Anda dapat memilih untuk menormalkan teks dengan menghapus tanda baca dan mengubah semua kata menjadi huruf kecil. Untuk analisis yang murni mengandalkan frekuensi kata, pendekatan ini meningkatkan kinerja secara keseluruhan. Namun, beberapa makna semantik mungkin hilang - misalnya, pertimbangkan kalimat . Anda mungkin ingin analisis Anda membedakan antara orang dan tempat dia bekerja. Anda mungkin juga ingin mempertimbangkan sebagai token terpisah karena pencantuman titik memberikan informasi bahwa kata tersebut muncul di akhir kalimat"Mr Banks has worked in many banks.""Mr Banks""banks""banks.""banks"
+* Penghapusan kata berhenti. Kata berhenti adalah kata-kata yang harus dikecualikan dari analisis. Misalnya, , , atau membuat teks lebih mudah dibaca orang tetapi menambahkan sedikit makna semantik. Dengan mengecualikan kata-kata ini, solusi analisis teks mungkin lebih mampu mengidentifikasi kata-kata penting."the""a""it"
+* N-gram adalah frasa multi-istilah seperti atau . Frasa kata tunggal adalah , frasa dua kata adalah , frasa tiga kata adalah , dan seterusnya. Dengan mempertimbangkan kata-kata sebagai kelompok, model pembelajaran mesin dapat memahami teks dengan lebih baik."I have""he walked"unigrambi-gramtri-gram
+* Stemming adalah teknik di mana algoritma diterapkan untuk mengkonsolidasikan kata sebelum menghitungnya, sehingga kata-kata dengan akar yang sama, seperti , , dan , ditafsirkan sebagai token yang sama."power""powered""powerful"
+
+## Analisis frekuensi
+Setelah menandai kata-kata, Anda dapat melakukan beberapa analisis untuk menghitung jumlah kemunculan setiap token. Kata-kata yang paling umum digunakan (selain kata berhenti seperti , , dan sebagainya) sering kali dapat memberikan petunjuk tentang subjek utama korpus teks. Misalnya, kata-kata yang paling umum di seluruh teks pidato yang kami pertimbangkan sebelumnya termasuk , , , dan . Jika kita mentokenisasi teks sebagai (pasangan kata), yang paling umum dalam pidato adalah . Dari informasi ini, kita dapat dengan mudah menduga bahwa teks tersebut terutama berkaitan dengan perjalanan luar angkasa dan pergi ke bulan."a""the""go to the moon""new""go""space""moon"bi-gramsbi-gram"the moon"
+
+Ujung@ Analisis frekuensi sederhana di mana Anda hanya menghitung jumlah kemunculan setiap token dapat menjadi cara yang efektif untuk menganalisis satu dokumen, tetapi ketika Anda perlu membedakan beberapa dokumen dalam korpus yang sama, Anda memerlukan cara untuk menentukan token mana yang paling relevan di setiap dokumen. Frekuensi istilah - frekuensi dokumen terbalik (TF-IDF) adalah teknik umum di mana skor dihitung berdasarkan seberapa sering kata atau istilah muncul dalam satu dokumen dibandingkan dengan frekuensi yang lebih umum di seluruh koleksi dokumen. Dengan menggunakan teknik ini, tingkat relevansi yang tinggi diasumsikan untuk kata-kata yang sering muncul dalam dokumen tertentu, tetapi relatif jarang di berbagai dokumen lain.
+
+## Pembelajaran mesin untuk klasifikasi teks
+Teknik analisis teks lain yang berguna adalah dengan menggunakan algoritma klasifikasi, seperti regresi logistik, untuk melatih model pembelajaran mesin yang mengklasifikasikan teks berdasarkan serangkaian kategorisasi yang diketahui. Aplikasi umum dari teknik ini adalah melatih model yang mengklasifikasikan teks sebagai positif atau negatif untuk melakukan analisis sentimen atau penambangan opini.
+
+Misalnya, pertimbangkan ulasan restoran berikut, yang sudah diberi label 0 (negatif) atau 1 (positif):
+
+![image](https://github.com/user-attachments/assets/bae155f3-8e55-4ab0-8fcb-a017be4804fa)
+
+Dengan ulasan berlabel yang cukup, Anda dapat melatih model klasifikasi menggunakan teks yang ditokenisasi sebagai fitur dan sentimen (0 atau 1) label. Model akan merangkum hubungan antara token dan sentimen - misalnya, ulasan dengan token untuk kata-kata seperti , , atau lebih cenderung mengembalikan sentimen 1 (positif), sedangkan ulasan dengan kata-kata seperti , , dan lebih cenderung mengembalikan 0 (negatif)."great""tasty""fun""terrible""slow""substandard"
+
+## Model bahasa semantik
+Seiring dengan kemajuan teknologi untuk NLP, kemampuan untuk melatih model yang merangkum hubungan semantik antara token telah menyebabkan munculnya model bahasa yang kuat. Inti dari model ini adalah pengkodean token bahasa sebagai vektor (array angka multi-nilai) yang dikenal sebagai penyematan.
+
+Akan berguna untuk memikirkan elemen dalam vektor penyematan token sebagai koordinat dalam ruang multidimensi, sehingga setiap token menempati "lokasi" tertentu. Semakin dekat token satu sama lain di sepanjang dimensi tertentu, semakin terkait secara semantiknya. Dengan kata lain, kata-kata terkait dikelompokkan lebih dekat. Sebagai contoh sederhana, misalkan penyematan untuk token kita terdiri dari vektor dengan tiga elemen, misalnya:
+
+![image](https://github.com/user-attachments/assets/a59536a9-735b-4028-8fcf-ac562262ddbd)
+
+Kita dapat memplot lokasi token berdasarkan vektor ini dalam ruang tiga dimensi, seperti ini:
+
+![image](https://github.com/user-attachments/assets/c22834f9-858c-4428-8d3a-340f0658184c)
+
+Lokasi token di ruang penyematan mencakup beberapa informasi tentang seberapa dekat token terkait satu sama lain. Misalnya, token for dekat dengan dan juga ke . Token untuk dan mendekati . Token untuk lebih jauh dari token lainnya."dog""cat""bark""cat""bark""meow""skateboard"
+
+Model bahasa yang kami gunakan dalam industri didasarkan pada prinsip-prinsip ini tetapi memiliki kompleksitas yang lebih besar. Misalnya, vektor yang digunakan umumnya memiliki lebih banyak dimensi. Ada juga beberapa cara untuk menghitung penyematan yang sesuai untuk kumpulan token tertentu. Metode yang berbeda menghasilkan prediksi yang berbeda dari model pemrosesan bahasa alami.
+
+Tampilan umum dari sebagian besar solusi pemrosesan bahasa alami modern ditunjukkan dalam diagram berikut. Korpus besar teks mentah ditokenisasi dan digunakan untuk melatih model bahasa, yang dapat mendukung berbagai jenis tugas pemrosesan bahasa alami.
+
+![image](https://github.com/user-attachments/assets/f3e07cbe-dbb3-4d00-967e-fd2f9d4de9c1)
+
+Tugas NLP umum yang didukung oleh model bahasa meliputi:
+
+* Analisis teks, seperti mengekstrak istilah kunci atau mengidentifikasi entitas bernama dalam teks.
+* Analisis sentimen dan penambangan opini untuk mengkategorikan teks sebagai positif atau negatif.
+* Terjemahan mesin, di mana teks secara otomatis diterjemahkan dari satu bahasa ke bahasa lain.
+* Ringkasan, di mana poin-poin utama dari banyak teks diringkas.
+* Solusi AI percakapan seperti bot atau asisten digital di mana model bahasa dapat menafsirkan input bahasa alami dan mengembalikan respons yang sesuai.
+
+Kemampuan ini dan lainnya didukung oleh model dalam layanan Azure AI Language, yang akan kita jelajahi selanjutnya.
+
+## Mulai dengan analisis teks
+Azure AI Language adalah bagian dari penawaran layanan Azure AI yang dapat melakukan pemrosesan bahasa alami tingkat lanjut atas teks tidak terstruktur. Fitur analisis teks Azure AI Language meliputi:
+
+* Pengenalan entitas bernama mengidentifikasi orang, tempat, acara, dan lainnya. Fitur ini juga dapat disesuaikan untuk mengekstrak kategori khusus.
+* Penautan entitas mengidentifikasi entitas yang dikenal bersama dengan pranala ke Wikipedia.
+* Deteksi informasi pengenal pribadi (PII) mengidentifikasi informasi sensitif pribadi, termasuk informasi kesehatan pribadi (PHI).
+* Deteksi bahasa mengidentifikasi bahasa teks dan mengembalikan kode bahasa seperti "en" untuk bahasa Inggris.
+* Analisis sentimen dan penambangan opini mengidentifikasi apakah teks positif atau negatif.
+* Peringkasan meringkas teks dengan mengidentifikasi informasi yang paling penting.
+* Ekstraksi frasa kunci mencantumkan konsep utama dari teks tidak terstruktur.
+
+## Pengenalan dan penautan entitas
+Anda dapat menyediakan Azure AI Language dengan teks tidak terstruktur dan itu akan mengembalikan daftar entitas dalam teks yang dikenalinya. Entitas adalah item dari jenis atau kategori tertentu; dan dalam beberapa kasus, subtipe, seperti yang ditunjukkan pada tabel berikut.
+
+![image](https://github.com/user-attachments/assets/e5a1c01d-5af9-4d8c-85dc-89052c9bf903)
+
+Azure AI Language juga mendukung penautan entitas untuk membantu menjauhkan ambiguasi entitas dengan menautkan ke referensi tertentu. Untuk entitas yang dikenali, layanan mengembalikan URL untuk artikel Wikipedia yang relevan.
+
+Misalnya, Anda menggunakan Azure AI Language untuk mendeteksi entitas dalam ekstrak ulasan restoran berikut:
+
+"Saya makan di restoran di Seattle minggu lalu."
+
+![image](https://github.com/user-attachments/assets/6e382937-7e38-4a88-b295-4db00bba673f)
+
+## Deteksi bahasa
+Gunakan kemampuan deteksi bahasa Azure AI Language untuk mengidentifikasi bahasa yang digunakan untuk menulis teks. Anda dapat mengirimkan beberapa dokumen sekaligus untuk analisis. Untuk setiap dokumen yang dikirimkan, layanan akan mendeteksi:
+
+* Nama bahasa (misalnya "Inggris").
+* Kode bahasa ISO 639-1 (misalnya, "en").
+* Skor yang menunjukkan tingkat kepercayaan dalam deteksi bahasa.
+
+Misalnya, pertimbangkan skenario di mana Anda memiliki dan mengoperasikan restoran di mana pelanggan dapat menyelesaikan survei dan memberikan umpan balik tentang makanan, layanan, staf, dan sebagainya. Misalkan Anda telah menerima ulasan berikut dari pelanggan:
+
+> Ulasan 1: "Tempat yang fantastis untuk makan siang. Supnya enak."
+> Ulasan 2: "Comida maravillosa y gran servicio."
+> Ulasan 3: "Croque monsieur avec frites sangat luar biasa. Selamat makan!"
+
+Anda dapat menggunakan kemampuan analitik teks di Azure AI Language untuk mendeteksi bahasa untuk setiap ulasan ini; dan mungkin merespons dengan hasil berikut:
+![image](https://github.com/user-attachments/assets/5e8e8d68-21e5-431f-86f7-486dc0a41a9e)
+
+Perhatikan bahwa bahasa yang terdeteksi untuk ulasan 3 adalah bahasa Inggris, meskipun teksnya berisi campuran bahasa Inggris dan Prancis. Layanan deteksi bahasa akan fokus pada bahasa yang dominan dalam teks. Layanan ini menggunakan algoritme untuk menentukan bahasa yang dominan, seperti panjang frasa atau jumlah total teks untuk bahasa dibandingkan dengan bahasa lain dalam teks. Bahasa yang dominan adalah nilai yang dikembalikan, bersama dengan kode bahasa. Skor kepercayaan mungkin kurang dari 1 sebagai hasil dari teks bahasa campuran.
+
+Mungkin ada teks yang bersifat ambigu, atau yang memiliki konten bahasa campuran. Situasi ini dapat menghadirkan tantangan. Contoh konten yang ambigu adalah kasus di mana dokumen berisi teks terbatas, atau hanya tanda baca. Misalnya, menggunakan Azure AI Language untuk menganalisis teks ":-)", menghasilkan nilai tidak diketahui untuk nama bahasa dan pengidentifikasi bahasa, dan skor NaN (yang digunakan untuk menunjukkan bukan angka).
+
+## Analisis sentimen dan penambangan opini
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
