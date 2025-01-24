@@ -1092,6 +1092,8 @@ Dalam latihan ini, gunakan [Content Safety Studio](https://contentsafety.cogniti
 Nota@
 Jika belum memilikinya, Anda dapat [mendaftar untuk langganan Azure](https://azure.microsoft.com/free), yang mencakup kredit gratis selama 30 hari pertama.
 
+![image](https://github.com/user-attachments/assets/d0470935-b82f-41c1-a1a4-8440b2182b23)
+
 
 
 
