@@ -1111,27 +1111,88 @@ Dalam modul ini kami telah menggunakan beberapa istilah berbeda yang berkaitan d
 
 Anda dapat mengetahui selengkapnya tentang layanan Azure AI di [dokumentasi layanan](https://learn.microsoft.com/en-us/azure/ai-services).
 
+# Memahami analisis wajah
 
+Deteksi dan analisis wajah adalah area kecerdasan buatan (AI) yang menggunakan algoritme untuk menemukan dan menganalisis wajah manusia dalam konten gambar atau video.
 
+Ada banyak aplikasi untuk deteksi, analisis, dan pengenalan wajah. Misalnya
 
+* Keamanan - pengenalan wajah dapat digunakan dalam membangun aplikasi keamanan, dan semakin banyak digunakan dalam sistem operasi ponsel pintar untuk membuka kunci perangkat.
+* Media sosial - pengenalan wajah dapat digunakan untuk secara otomatis menandai teman yang dikenal dalam foto.
+* Pemantauan cerdas - misalnya, mobil mungkin menyertakan sistem yang memantau wajah pengemudi untuk menentukan apakah pengemudi melihat ke jalan, melihat perangkat seluler, atau menunjukkan tanda-tanda kelelahan.
+* Periklanan - menganalisis wajah dalam gambar dapat membantu mengarahkan iklan ke audiens demografis yang sesuai.
+* Orang hilang - menggunakan sistem kamera publik, pengenalan wajah dapat digunakan untuk mengidentifikasi apakah orang hilang ada dalam bingkai gambar.
+* Validasi identitas - berguna di kios pelabuhan masuk di mana seseorang memegang izin masuk khusus.
 
+Deteksi wajah melibatkan identifikasi wilayah gambar yang berisi wajah manusia, biasanya dengan mengembalikan koordinat kotak pembatas yang membentuk persegi panjang di sekitar wajah, seperti ini:
 
+![image](https://github.com/user-attachments/assets/599806c2-064d-45b6-b941-5554965a60ee)
 
+Dengan analisis wajah, fitur wajah dapat digunakan untuk melatih model pembelajaran mesin untuk mengembalikan informasi lain, seperti fitur wajah seperti hidung, mata, alis, bibir, dan lain-lain.
 
+![image](https://github.com/user-attachments/assets/d59d1864-95a4-42e7-8bf0-613dd514aad2)
 
+## Pengenalan wajah
 
+Aplikasi lebih lanjut dari analisis wajah adalah melatih model pembelajaran mesin untuk mengidentifikasi individu yang dikenal dari fitur wajah mereka. Ini dikenal sebagai pengenalan wajah, dan menggunakan beberapa gambar individu untuk melatih model. Ini melatih model sehingga dapat mendeteksi individu-individu tersebut dalam gambar baru yang tidak dilatih.
 
+![image](https://github.com/user-attachments/assets/7fa5f376-4606-49a0-ab7f-7c1684053d8a)
 
+Jika digunakan secara bertanggung jawab, pengenalan wajah adalah teknologi penting dan berguna yang dapat meningkatkan efisiensi, keamanan, dan pengalaman pelanggan. Selanjutnya kita akan menjelajahi layanan Azure AI Face, yang menyediakan model yang telah dilatih sebelumnya untuk mendeteksi, mengenali, dan menganalisis wajah.
 
+## Mulai dengan analisis wajah di Azure
+Microsoft Azure menyediakan beberapa layanan Azure AI yang dapat Anda gunakan untuk mendeteksi dan menganalisis wajah, termasuk:
 
+* Azure AI Vision, yang menawarkan deteksi wajah dan beberapa analisis wajah dasar, seperti mengembalikan koordinat kotak pembatas di sekitar gambar.
+* Azure AI Video Indexer, yang dapat Anda gunakan untuk mendeteksi dan mengidentifikasi wajah dalam video.
+* Azure AI Face, yang menawarkan algoritme bawaan yang dapat mendeteksi, mengenali, dan menganalisis wajah.
 
+Dari jumlah tersebut, Face menawarkan kemampuan analisis wajah terluas.
 
+## Layanan Azure AI Face
+* Aksesoris: menunjukkan apakah wajah yang diberikan memiliki aksesori. Atribut ini mengembalikan kemungkinan aksesori termasuk penutup kepala, kacamata, dan masker, dengan skor kepercayaan antara nol dan satu untuk setiap aksesori.
+* Blur: seberapa buram wajah, yang dapat menjadi indikasi seberapa besar kemungkinan wajah menjadi fokus utama gambar.
+* Pencahayaan: seperti apakah gambar kurang terang atau terlalu terang. Ini berlaku untuk wajah dalam gambar dan bukan eksposur gambar secara keseluruhan.
+* Kacamata: apakah orang tersebut memakai kacamata atau tidak.
+* Pose kepala: orientasi wajah dalam ruang 3D.
+* Masker: menunjukkan apakah wajah mengenakan masker.
+* Kebisingan: mengacu pada kebisingan visual dalam gambar. Jika Anda telah mengambil foto dengan pengaturan ISO tinggi untuk pengaturan yang lebih gelap, Anda akan melihat noise ini pada gambar. Gambar terlihat kasar atau penuh dengan titik-titik kecil yang membuat gambar kurang jelas.
+* Oklusi: menentukan apakah mungkin ada objek yang menghalangi wajah dalam gambar.
+* Kualitas Untuk Pengakuan: peringkat tinggi, sedang, atau rendah yang mencerminkan apakah gambar memiliki kualitas yang cukup untuk mencoba pengenalan wajah.
 
+## Penggunaan AI yang bertanggung jawab
 
+Penting @ Untuk mendukung [Standar AI Bertanggung Jawab](https://blogs.microsoft.com/on-the-issues/2022/06/21/microsofts-framework-for-building-ai-systems-responsibly/) Microsoft, Azure AI Face dan Azure AI Vision memiliki [kebijakan Akses Terbatas](https://aka.ms/AAh91ff).
 
+Siapa pun dapat menggunakan layanan Face untuk:
+* Mendeteksi lokasi wajah dalam gambar.
+* Tentukan apakah seseorang memakai kacamata.
+* Tentukan apakah ada oklusi, buram, noise, atau pencahayaan berlebih/kurang untuk salah satu wajah.
+* Kembalikan koordinat pose kepala untuk setiap wajah dalam gambar.
 
+Kebijakan Akses Terbatas mengharuskan pelanggan [untuk mengirimkan formulir penerimaan](https://aka.ms/facerecognition) untuk mengakses kemampuan layanan Azure AI Face tambahan termasuk:
+* Verifikasi wajah: kemampuan untuk membandingkan wajah untuk kesamaan.
+* Identifikasi wajah: kemampuan untuk mengidentifikasi individu bernama dalam gambar.
+* Deteksi liveness: kemampuan untuk mendeteksi dan mengurangi instance konten dan/atau perilaku berulang yang mengindikasikan pelanggaran kebijakan (misalnya, seperti jika aliran video input asli atau palsu).
 
+## Sumber daya Azure untuk Face
+Untuk menggunakan layanan Wajah, Anda harus membuat salah satu jenis sumber daya berikut di langganan Azure Anda:
 
+* Wajah: Gunakan jenis sumber daya khusus ini jika Anda tidak berniat menggunakan layanan Azure AI lainnya, atau jika Anda ingin melacak pemanfaatan dan biaya untuk Wajah secara terpisah.
+* Layanan Azure AI: Sumber daya umum yang mencakup Azure AI Face bersama dengan banyak layanan Azure AI lainnya seperti Keamanan Konten Azure AI, Azure AI Language, dan lainnya. Gunakan jenis sumber daya ini jika Anda berencana untuk menggunakan beberapa layanan Azure AI dan ingin menyederhanakan administrasi dan pengembangan.
+
+## Kiat untuk hasil yang lebih akurat
+Ada beberapa pertimbangan yang dapat membantu meningkatkan akurasi deteksi pada gambar:
+* Format gambar - gambar yang didukung adalah JPEG, PNG, GIF, dan BMP.
+* Ukuran file - 6 MB atau lebih kecil.
+* Rentang ukuran wajah - dari 36 x 36 piksel hingga 4096 x 4096 piksel. Wajah yang lebih kecil atau lebih besar tidak akan terdeteksi.
+* Masalah lain - deteksi wajah dapat terganggu oleh sudut wajah yang ekstrem, pencahayaan yang ekstrem, dan oklusi (objek yang menghalangi wajah seperti tangan).
+
+## Latihan - Mendeteksi wajah di Vision Studio
+Jika Anda memiliki langganan Azure, Anda dapat menggunakan [Vision Studio](https://portal.vision.cognitive.azure.com/gallery/featured) untuk menjelajahi kemampuan Azure AI Vision.
+
+Nota@
+Jika belum memilikinya, Anda dapat [mendaftar untuk langganan Azure](https://azure.microsoft.com/free), yang mencakup kredit gratis selama 30 hari pertama.
 
 
 
