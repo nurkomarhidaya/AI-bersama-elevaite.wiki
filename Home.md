@@ -976,14 +976,85 @@ Cuplikan layar menunjukkan halaman Metrik untuk model terlatih di studio Azure M
 
 ![image](https://github.com/user-attachments/assets/8c3452f9-5d4a-40e0-b714-a2f9610f83cb)
 
+# AI di platform Azure
 
+Kecerdasan Buatan (AI) mengubah dunia kita dan hampir tidak ada industri yang tidak terpengaruh. Dari perawatan kesehatan yang lebih baik hingga keamanan online, AI membantu kita mengatasi beberapa masalah terbesar masyarakat.
 
+Layanan Azure AI adalah portofolio kemampuan AI yang membuka otomatisasi untuk beban kerja dalam bahasa, visi, pencarian cerdas, pembuatan konten, dan banyak lagi. Mereka mudah diterapkan dan tidak memerlukan pengetahuan AI khusus.
 
+Organisasi menggunakan layanan Azure AI dengan cara yang inovatif, seperti di dalam [robot](https://customers.microsoft.com/story/1615185041460958543-intuition-robotics-consumer-goods-azure-text-to-speech) untuk memberikan persahabatan yang nyata kepada orang tua dengan mengungkapkan kebahagiaan, kekhawatiran, dan bahkan tawa. Dalam kasus penggunaan lain, para ilmuwan menggunakan AI untuk melindungi [spesies yang terancam punah](https://news.microsoft.com/features/artificial-intelligence-makes-a-splash-in-efforts-to-protect-alaskas-ice-seals-and-beluga-whales-2) dengan mengidentifikasi hewan yang sulit ditemukan dalam gambar. Ini sebelumnya merupakan pekerjaan yang memakan waktu dan rawan kesalahan, yang dapat diselesaikan oleh layanan Azure AI Vision dengan cepat dan dengan tingkat akurasi yang tinggi, membebaskan para ilmuwan untuk melakukan pekerjaan lain.
 
+Dalam modul ini, Anda akan mempelajari apa itu layanan Azure AI, dan bagaimana Anda dapat menggunakannya dalam aplikasi Anda sendiri.
 
+## Layanan AI di platform Azure
 
+Layanan Azure AI adalah kemampuan AI yang dapat dibangun ke dalam aplikasi web atau seluler, dengan cara yang mudah diterapkan. Layanan AI ini mencakup AI generatif, pengenalan gambar, pemrosesan bahasa alami, ucapan, pencarian bertenaga AI, dan banyak lagi. Ada lebih dari selusin [layanan berbeda](https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services#available-azure-ai-services?azure-portal=true) yang dapat digunakan secara terpisah atau bersama-sama untuk menambahkan kekuatan AI ke aplikasi.
 
+Mari kita lihat beberapa contoh tentang apa yang dapat dilakukan dengan layanan Azure AI. Layanan Azure OpenAI menyediakan akses ke model AI generatif yang kuat dan mutakhir untuk pengembangan aplikasi. Layanan Keamanan Konten Azure AI dapat digunakan untuk mendeteksi konten berbahaya dalam teks atau gambar, termasuk konten kekerasan atau kebencian, dan melaporkan tingkat keparahannya. Layanan Azure AI Language dapat digunakan untuk meringkas teks, mengklasifikasikan informasi, atau mengekstrak frasa kunci. Layanan Azure AI Speech menyediakan kemampuan ucapan ke teks dan teks ke ucapan yang kuat, memungkinkan ucapan ditranskripsikan secara akurat ke dalam teks, atau teks ke audio suara yang terdengar alami.
 
+`Anda dapat menggunakan beberapa layanan Azure AI dengan Azure AI Foundry, platform untuk pengembangan aplikasi AI. Azure AI Foundry tercakup dalam modulnya sendiri: [Pengantar Azure AI Foundry](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-ai-studio/).`
+
+Layanan Azure AI didasarkan pada tiga prinsip yang secara dramatis meningkatkan kecepatan ke pasar:
+* Bawaan dan siap digunakan
+* Diakses melalui API
+* Tersedia dan aman di Azure
+
+## Layanan Azure AI sudah dibuat sebelumnya dan siap digunakan
+AI telah menjadi penghalang untuk semua kecuali perusahaan teknologi terbesar karena beberapa faktor, termasuk sejumlah besar data yang diperlukan untuk melatih model, sejumlah besar daya komputasi yang dibutuhkan, dan anggaran untuk mempekerjakan programmer spesialis. Layanan Azure AI membuat AI dapat diakses oleh bisnis dari semua ukuran dengan menggunakan model pembelajaran mesin yang telah dilatih sebelumnya untuk menghadirkan AI sebagai layanan. Layanan Azure AI menggunakan komputasi Azure berperforma tinggi untuk menyebarkan model AI tingkat lanjut sebagai sumber daya, membuat penelitian selama puluhan tahun tersedia untuk pengembang dari semua tingkat keahlian.
+
+Layanan Azure AI adalah portofolio layanan, dengan kemampuan yang cocok untuk kasus penggunaan di seluruh sektor dan industri.
+
+Misalnya, dalam pendidikan, Immersive Reader digunakan untuk mendukung siswa dengan beradaptasi dengan kebutuhan mereka. Peserta didik dapat memiliki berbagai kebutuhan, seperti ingin membaca lebih lambat, menerjemahkan kata atau teks ke dalam bahasa lain, atau melihat gambar untuk membantu pemahaman mereka. Pembaca Imersif membantu siswa dengan kebutuhan berbeda belajar dengan kecepatan mereka sendiri, dan dengan cara mereka sendiri.
+
+Meskipun layanan Azure AI dapat digunakan tanpa modifikasi apa pun, beberapa layanan AI dapat disesuaikan agar lebih sesuai dengan persyaratan tertentu. Kemampuan penyesuaian di Azure AI Vision, Azure AI Speech, dan Azure OpenAI semuanya memungkinkan Anda menambahkan data ke model yang ada.
+
+Misalnya, dalam olahraga, atlet, dan pelatih menyesuaikan Azure AI Vision untuk meningkatkan performa dan mengurangi cedera. Satu aplikasi memungkinkan [peselancar](https://unlocked.microsoft.com/usa-surf) untuk mengunggah video dan menerima wawasan dan analisis yang dihasilkan AI. Wawasan ini kemudian dapat digunakan oleh pelatih, petugas medis, juri, dan penyiar acara.
+
+## Layanan Azure AI diakses melalui API
+
+Layanan Azure AI dirancang untuk digunakan di lingkungan pengembangan yang berbeda. Pengembang dapat mengakses layanan AI melalui REST API, pustaka klien, atau mengintegrasikannya dengan alat seperti Logic Apps dan Power Automate. API adalah antarmuka pemrograman aplikasi yang menentukan informasi yang diperlukan bagi satu komponen untuk menggunakan layanan komponen lainnya. API memungkinkan komponen perangkat lunak untuk berkomunikasi, sehingga satu sisi dapat diperbarui tanpa menghentikan yang lain bekerja. Cari tahu selengkapnya tentang opsi pengembangan untuk layanan Azure AI [di sini](https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services#use-azure-ai-services-in-different-development-environments?azure-portal=true).
+
+![image](https://github.com/user-attachments/assets/229a1195-f80d-4315-991d-3729414ef60e)
+
+## Layanan Azure AI tersedia dan aman di Azure
+
+Layanan Azure AI berbasis cloud dan diakses melalui sumber daya Azure. Ini berarti bahwa mereka dikelola dengan cara yang sama seperti layanan Azure lainnya, seperti platform sebagai layanan (PaaS), infrastruktur sebagai layanan (IaaS), atau layanan database terkelola. Platform Azure dan Resource Manager menyediakan kerangka kerja yang konsisten untuk semua layanan Azure Anda, mulai dari membuat atau menghapus sumber daya, hingga ketersediaan dan penagihan.
+
+Kepercayaan adalah inti dari semua penawaran Microsoft, dan keamanan adalah pusat layanan Azure AI. Mulai dari pencegahan ancaman siber, privasi data, kepatuhan, hingga pengalaman digital yang aman, layanan Azure AI menyediakan keamanan tingkat perusahaan. Anda dapat mempelajari selengkapnya tentang fitur keamanan layanan Azure AI [di sini](https://learn.microsoft.com/en-us/azure/ai-services/security-features).
+
+nota @
+Dalam beberapa situasi, AI berpotensi digunakan dengan cara yang dapat membahayakan privasi atau hak individu. Microsoft memiliki [enam prinsip AI yang Bertanggung Jawab](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/innovate/best-practices/trusted-ai) untuk membantu memastikan layanan AI etis dan adil. Karena itu, layanan Azure AI tertentu dibatasi untuk memastikannya digunakan secara bertanggung jawab.
+
+## Membuat sumber daya layanan Azure AI
+
+![image](https://github.com/user-attachments/assets/34a7c0e4-2efb-4eca-9aa4-5b066aec777a)
+
+Layanan Azure AI berbasis cloud, dan seperti semua layanan Azure, Anda perlu membuat sumber daya untuk menggunakannya. Ada dua jenis sumber daya layanan AI: multi-layanan atau layanan tunggal. Persyaratan pengembangan Anda dan bagaimana Anda ingin biaya ditagih menentukan jenis sumber daya yang Anda butuhkan.
+
+* Sumber daya multi-layanan: sumber daya yang dibuat di portal Microsoft Azure yang menyediakan akses ke beberapa layanan Azure AI dengan satu kunci dan titik akhir. Gunakan sumber daya layanan Azure AI saat Anda memerlukan beberapa layanan AI atau menjelajahi kemampuan AI. Saat Anda menggunakan sumber daya layanan Azure AI, semua layanan AI Anda ditagih bersama.
+* Sumber daya layanan tunggal: sumber daya yang dibuat di portal Microsoft Azure yang menyediakan akses ke layanan Azure AI tunggal, seperti Ucapan, Visi, Bahasa, dll. Setiap layanan Azure AI memiliki kunci dan titik akhir yang unik. Sumber daya ini dapat digunakan ketika Anda hanya memerlukan satu layanan AI atau ingin melihat informasi biaya secara terpisah.
+
+Anda dapat membuat sumber daya [dengan beberapa cara](https://learn.microsoft.com/en-us/azure/developer/intro/azure-developer-create-resources), seperti di [portal Microsoft Azure](https://portal.azure.com/).
+
+## Cara menggunakan portal Microsoft Azure untuk membuat sumber daya layanan Azure AI
+
+Untuk membuat sumber daya layanan Azure AI, masuk ke [portal Microsoft Azure](https://portal.azure.com/) dengan akses Kontributor dan pilih Buat sumber daya. Untuk membuat pencarian sumber daya multi-layanan untuk layanan Azure AI di pasar.
+
+![image](https://github.com/user-attachments/assets/f6aa72e2-c302-4da2-94f0-47d9b25a0d7a)
+
+Untuk membuat sumber daya layanan tunggal, cari layanan Azure AI tertentu seperti Wajah, Bahasa, atau Keamanan Konten, dan seterusnya. Sebagian besar layanan AI memiliki tingkat harga gratis untuk memungkinkan Anda menjelajahi kemampuannya. Setelah mengklik Buat untuk sumber daya yang Anda perlukan, Anda akan diminta untuk melengkapi detail langganan Anda, grup sumber daya yang berisi sumber daya, wilayah, nama unik, dan tingkat harga.
+
+## Menggunakan layanan Azure AI
+
+Setelah membuat sumber daya layanan Azure AI, Anda dapat membangun aplikasi menggunakan REST API, kit pengembangan perangkat lunak (SDK), atau antarmuka studio visual.
+
+![image](https://github.com/user-attachments/assets/1a5873e5-f702-4fe3-87b4-2cf75cec13b4)
+
+## Menggunakan antarmuka studio layanan
+Antarmuka Studio menyediakan antarmuka pengguna yang ramah untuk menjelajahi layanan Azure AI. Ada studio yang berbeda untuk berbagai layanan Azure AI, seperti Vision Studio, Language Studio, Speech Studio, dan Content Safety Studio. Anda dapat menguji layanan Azure AI menggunakan sampel yang disediakan, atau bereksperimen dengan konten Anda sendiri. Pendekatan berbasis studio memungkinkan Anda untuk menjelajahi, mendemokan, dan mengevaluasi layanan Azure AI terlepas dari pengalaman Anda dengan AI atau pengkodean.
+
+Note @
+Selain studio untuk layanan Azure AI individu, Microsoft Azure memiliki portal lain, [portal Azure AI Foundry](https://ai.azure.com/), yang menggabungkan akses ke beberapa layanan Azure AI dan model AI generatif ke dalam satu antarmuka pengguna.
 
 
 
