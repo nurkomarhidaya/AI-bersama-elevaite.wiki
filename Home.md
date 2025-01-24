@@ -1408,6 +1408,17 @@ Perhatikan bahwa bahasa yang terdeteksi untuk ulasan 3 adalah bahasa Inggris, me
 Mungkin ada teks yang bersifat ambigu, atau yang memiliki konten bahasa campuran. Situasi ini dapat menghadirkan tantangan. Contoh konten yang ambigu adalah kasus di mana dokumen berisi teks terbatas, atau hanya tanda baca. Misalnya, menggunakan Azure AI Language untuk menganalisis teks ":-)", menghasilkan nilai tidak diketahui untuk nama bahasa dan pengidentifikasi bahasa, dan skor NaN (yang digunakan untuk menunjukkan bukan angka).
 
 ## Analisis sentimen dan penambangan opini
+Kemampuan analitik teks di Azure AI Language dapat mengevaluasi teks dan mengembalikan skor sentimen dan label untuk setiap kalimat. Kemampuan ini berguna untuk mendeteksi sentimen positif dan negatif di media sosial, ulasan pelanggan, forum diskusi, dan lainnya.
+
+Azure AI Language menggunakan model klasifikasi pembelajaran mesin bawaan untuk mengevaluasi teks. Layanan mengembalikan skor sentimen dalam tiga kategori: positif, netral, dan negatif. Di setiap kategori, skor antara 0 dan 1 disediakan. Skor menunjukkan seberapa besar kemungkinan teks yang diberikan merupakan sentimen tertentu. Satu sentimen dokumen juga disediakan.
+
+Misalnya, dua ulasan restoran berikut dapat dianalisis untuk sentimen:
+> Ulasan 1: "Kami makan malam di restoran ini tadi malam dan hal pertama yang saya perhatikan adalah betapa sopannya stafnya. Kami disambut dengan ramah dan langsung dibawa ke meja kami. Mejanya bersih, kursinya nyaman, dan makanannya luar biasa."
+
+dan
+
+> Ulasan 2: "Pengalaman bersantap kami di restoran ini adalah salah satu yang terburuk yang pernah saya alami. Pelayanannya lambat, dan makanannya mengerikan. Saya tidak akan pernah makan di tempat ini lagi."
+
 
 
 
