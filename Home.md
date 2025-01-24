@@ -1094,9 +1094,22 @@ Jika belum memilikinya, Anda dapat [mendaftar untuk langganan Azure](https://azu
 
 ![image](https://github.com/user-attachments/assets/d0470935-b82f-41c1-a1a4-8440b2182b23)
 
+## Ringkasan
+Layanan Azure AI mudah digunakan kemampuan AI yang tersedia sebagai sumber daya di platform Azure. Kemampuan layanan Azure AI meliputi Bahasa, Ucapan, Visi, Pencarian, dan AI generatif.
 
+Dalam modul ini kami telah menggunakan beberapa istilah berbeda yang berkaitan dengan layanan AI. Berikut rekapnya:
 
+* API – antarmuka pemrograman aplikasi (API) memungkinkan komponen perangkat lunak untuk berkomunikasi, sehingga satu sisi dapat diperbarui tanpa menghentikan yang lain bekerja.
+* Kecerdasan Buatan (AI) – program komputer yang merespons dengan cara yang biasanya dikaitkan dengan penalaran, pembelajaran, dan pemikiran manusia.
+* Layanan Azure AI – portofolio layanan AI yang dapat dimasukkan ke dalam aplikasi dengan cepat dan mudah tanpa pengetahuan khusus. Layanan Azure AI juga merupakan nama untuk sumber daya multi-layanan yang dibuat di portal Microsoft Azure yang menyediakan akses ke beberapa layanan Azure AI yang berbeda dengan satu kunci dan titik akhir.
+* Titik akhir – lokasi sumber daya, seperti layanan Azure AI.
+* Kunci – string pribadi yang digunakan untuk mengautentikasi permintaan.
+* Pembelajaran mesin – kemampuan program komputer untuk belajar dari data dalam jumlah besar, dalam proses yang dikenal sebagai "pelatihan".
+* Sumber daya multi-layanan – sumber daya layanan AI yang dibuat di portal Microsoft Azure yang menyediakan akses ke bundel layanan AI.
+* Sumber daya layanan tunggal – sumber daya yang dibuat di portal Microsoft Azure yang menyediakan akses ke layanan Azure AI tunggal, seperti Ucapan, Visi, Bahasa, dll. Setiap layanan Azure AI memiliki kunci dan titik akhir yang unik.
+* RESTful API – antarmuka pemrograman aplikasi web yang dapat diskalakan yang digunakan untuk mengakses layanan Azure AI.
 
+Anda dapat mengetahui selengkapnya tentang layanan Azure AI di [dokumentasi layanan](https://learn.microsoft.com/en-us/azure/ai-services).
 
 
 
