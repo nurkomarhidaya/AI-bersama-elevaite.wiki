@@ -1268,6 +1268,24 @@ Jika Anda memiliki langganan Azure, Anda dapat menggunakan [Vision Studio](https
 Nota@
 Jika belum memilikinya, Anda dapat [mendaftar untuk langganan Azure](https://azure.microsoft.com/free), yang mencakup kredit gratis selama 30 hari pertama.
 
+![image](https://github.com/user-attachments/assets/e0d0e9fb-2516-45dc-8c9f-9ba96233aa4b)
+
+## Ringkasan
+Pengenalan karakter optik (OCR) telah ada sejak lama. Kemampuan untuk melakukan ekstraksi yang sama dari gambar adalah di mana Read API dapat membantu. Read API menyediakan kemampuan untuk mengekstrak teks yang diketik atau tulisan tangan dalam jumlah besar dari gambar.
+
+## Pembersihan
+Ada baiknya di akhir proyek untuk mengidentifikasi apakah Anda masih memerlukan sumber daya yang Anda buat. Sumber daya yang dibiarkan berjalan dapat menghabiskan uang Anda.
+
+Jika Anda melanjutkan ke modul lain dalam jalur pembelajaran ini, Anda dapat menyimpan sumber daya Anda untuk digunakan dalam latihan lain.
+
+Jika Anda telah selesai belajar, Anda dapat menghapus grup sumber daya atau sumber daya individual dari langganan Azure Anda:
+
+1. Di [portal Microsoft Azure](https://portal.azure.com/), di halaman Grup sumber daya, buka grup sumber daya yang Anda tentukan saat membuat sumber daya.
+
+2. Klik Hapus grup sumber daya, ketik nama grup sumber daya untuk mengonfirmasi bahwa Anda ingin menghapusnya, lalu pilih Hapus. Anda juga dapat memilih untuk menghapus sumber daya individual dengan memilih sumber daya, mengklik tiga titik untuk melihat opsi lainnya, dan mengklik Hapus.
+
+
+
 
 
 
