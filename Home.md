@@ -1056,9 +1056,41 @@ Antarmuka Studio menyediakan antarmuka pengguna yang ramah untuk menjelajahi lay
 Note @
 Selain studio untuk layanan Azure AI individu, Microsoft Azure memiliki portal lain, [portal Azure AI Foundry](https://ai.azure.com/), yang menggabungkan akses ke beberapa layanan Azure AI dan model AI generatif ke dalam satu antarmuka pengguna.
 
+## Kaitkan sumber daya layanan AI
+Sebelum Anda dapat menggunakan sumber daya layanan AI, Anda harus mengaitkannya dengan studio yang ingin Anda gunakan di halaman Pengaturan. Pilih sumber daya, lalu pilih Gunakan Sumber Daya. Anda kemudian siap untuk menjelajahi layanan Azure AI di dalam studio.
 
+![image](https://github.com/user-attachments/assets/e2cf8e43-46fb-4bdf-95c9-10a961dcd20e)
 
+Sebagai contoh, mari kita lihat layanan Keamanan Konten Azure AI, yang mengidentifikasi teks atau gambar berbahaya. Untuk menjelajahi fungsi layanan Keamanan Konten, mari gunakan Studio Keamanan Konten. Pertama-tama buat sumber daya layanan Azure AI multi-layanan, atau sumber daya Keamanan Konten layanan tunggal. Kemudian, pada halaman Setelan Content Safety Studio, pilih resource, lalu pilih Gunakan Resource. Layanan AI yang Anda buat sekarang dikaitkan dengan Content Safety Studio, dan siap digunakan.
 
+Nota @
+Ketika pengembang memasukkan layanan AI ke dalam aplikasi mereka, mereka sering menggunakan [SDK](https://learn.microsoft.com/en-us/training/modules/create-manage-cognitive-services/5-use-sdk) atau [REST API](https://learn.microsoft.com/en-us/training/modules/create-manage-cognitive-services/4-use-rest).
+
+## Memahami autentikasi untuk layanan Azure AI
+
+Anda sekarang telah mempelajari cara membuat sumber daya layanan AI. Tetapi bagaimana Anda memastikan bahwa hanya mereka yang berwenang yang memiliki akses ke layanan AI Anda? Ini dilakukan melalui otentikasi, proses memverifikasi bahwa pengguna atau layanan adalah siapa yang mereka katakan, dan bahwa mereka berwenang untuk menggunakan layanan tersebut.
+
+Sebagian besar layanan Azure AI diakses melalui API RESTful, meskipun ada cara lain. API mendefinisikan informasi apa yang diteruskan antara dua komponen perangkat lunak: layanan Azure AI dan apa pun yang menggunakannya. Memiliki antarmuka yang jelas itu penting, karena jika layanan AI diperbarui, aplikasi Anda harus terus bekerja dengan benar.
+
+Bagian dari apa yang dilakukan API adalah menangani autentikasi. Setiap kali permintaan dibuat untuk menggunakan sumber daya layanan AI, permintaan tersebut harus diautentikasi. Misalnya, langganan dan sumber daya layanan AI Anda diverifikasi untuk memastikan Anda memiliki izin yang memadai untuk mengaksesnya. Proses autentikasi ini menggunakan titik akhir dan kunci sumber daya.
+
+Titik akhir menjelaskan cara menjangkau instans sumber daya layanan AI yang ingin Anda gunakan, dengan cara yang mirip dengan cara URL mengidentifikasi situs web. Saat Anda melihat titik akhir untuk sumber daya Anda, itu akan terlihat seperti:
+
+https://myaiservices29.cognitiveservices.azure.com/
+
+Kunci sumber daya melindungi privasi sumber daya Anda. Untuk memastikan ini selalu aman, kunci dapat diubah secara berkala. Anda dapat melihat titik akhir dan kunci di portal Microsoft Azure di bawah Manajemen Sumber Daya dan Kunci dan Titik Akhir.
+
+![image](https://github.com/user-attachments/assets/4ada0267-01fb-4013-aa4a-6ad63a0d424d)
+
+Saat Anda menulis kode untuk mengakses layanan AI, kunci dan titik akhir harus disertakan dalam header autentikasi. Header autentikasi mengirimkan kunci otorisasi ke layanan untuk mengonfirmasi bahwa aplikasi dapat menggunakan sumber daya. Pelajari selengkapnya tentang [berbagai permintaan autentikasi ke layanan Azure AI di sini](https://learn.microsoft.com/en-us/azure/ai-services/authentication).
+
+Saat Anda menggunakan antarmuka studio dengan layanan Azure AI, kredensial Anda diautentikasi saat Anda masuk, dan proses serupa terjadi di latar belakang.
+
+## Latihan - Jelajahi Azure AI Services
+Dalam latihan ini, gunakan [Content Safety Studio](https://contentsafety.cognitive.azure.com/) untuk menjelajahi salah satu dari banyak layanan Azure AI.
+
+Nota@
+Jika belum memilikinya, Anda dapat [mendaftar untuk langganan Azure](https://azure.microsoft.com/free), yang mencakup kredit gratis selama 30 hari pertama.
 
 
 
